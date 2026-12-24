@@ -16,6 +16,11 @@ clusttext's documentation!
 
 -----------------------------------
 
+.. image:: ../figs/logo.png
+   :width: 100px
+   :align: left
+   :alt: clusttext logo
+
 The aim of ``clusttext`` is to detect natural groups or clusters of documents on their content. The logic is similar to that of `clustimage <https://erdogant.github.io/clustimage>`_, but for text instead of images.
 
 **Key Features:**
