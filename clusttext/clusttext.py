@@ -21,6 +21,7 @@ from tqdm import tqdm
 
 from clusttext import plots
 from clusttext.features import EmbeddingFeatures, get_extractor, get_keywords
+from clusttext.llm import LLM
 from clusttext.preprocess import preprocessing, split_text
 from clusttext.readers import READERS, get_extension, read_text
 from clusttext.utils import disable_tqdm, get_logger, import_example, listdir, move_files, set_logger
@@ -379,8 +380,7 @@ class Clusttext():
         idx, xycoord_center = [], []
         for label in labels:
             members = np.where(self.results['labels'] == label)[0]
-            center = self.results['feat'][members].mean(axis=0, keepdims=True)
-            idx.append(members[np.argmin(distance.cdist(self.results['feat'][members], center))])
+            idx.append(self._typical_documents(label)[0])
             xycoord_center.append(self.results['xycoord'][members].mean(axis=0))
 
         self.results_unique = {'labels': labels, 'idx': np.array(idx), 'filenames': self.results['filenames'][idx], 'pathnames': self.results['pathnames'][idx], 'xycoord_center': np.vstack(xycoord_center)}
@@ -403,7 +403,7 @@ class Clusttext():
         self._check_status()
         return get_keywords(self.results['clean'], self.results['labels'], n=n, language=self.params['language'])
 
-    def set_categories(self, categories='keywords'):
+    def set_categories(self, categories='keywords', n_docs=3, n_chars=1000, **kwargs):
         """Give each cluster a name.
 
         Parameters
@@ -411,8 +411,19 @@ class Clusttext():
         categories : str, list or dict, (default: 'keywords')
             * 'keywords': The three words that describe the cluster best.
             * 'topics': The best match with 17 general topics, such as 'sport' and 'health'.
+            * 'llm': A large language model (LLM) thinks of a name, based on the keywords and the most typical documents.
             * ['invoice', 'contract', ...]: The best match with these known categories. A few words work better than one word. Clusters with the same best match are combined into one category.
             * {0: 'invoice', 1: 'contract', ...}: Your own name per cluster label. Other clusters keep their name.
+        n_docs : int, (default: 3)
+            Only for 'llm': number of typical documents per cluster that the model reads.
+        n_chars : int, (default: 1000)
+            Only for 'llm': number of characters that the model reads per document.
+        **kwargs
+            Only for 'llm': the connection, see clusttext.LLM(). The most important parameters are:
+                * endpoint: Address of the API. (default: 'http://localhost:1234/v1/chat/completions')
+                * model: Name of the model. None uses an available model on your own computer.
+                * username, password: Login. Use only the password for an API key.
+                * timeout: Maximum number of seconds to wait for an answer. (default: 600)
 
         Returns
         -------
@@ -425,9 +436,25 @@ class Clusttext():
         This uses the small embedding model and no large language model. There is always a best match, even if none of
         the categories fit.
 
+        With 'llm', parts of the documents are sent to the endpoint. By default, this is your own computer. The login is
+        not stored in the model.
+
+        Examples
+        --------
+        >>> # LM Studio on your own computer
+        >>> cl.set_categories('llm')
+        >>>
+        >>> # Ollama
+        >>> cl.set_categories('llm', endpoint='http://localhost:11434/v1/chat/completions', model='llama3.2')
+        >>>
+        >>> # Cloud service with an API key
+        >>> cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password='...')
+
         """
         self._check_status()
         labels = [int(label) for label in np.unique(self.results['labels'])]
+        use_llm = isinstance(categories, str) and categories == 'llm'
+        if kwargs and not use_llm: raise TypeError(f'{list(kwargs)} can only be used with categories="llm".')
         if isinstance(categories, dict):
             unknown = set(categories) - set(labels)
             if unknown: raise ValueError(f'Unknown cluster labels: {unknown}. Choose from {labels}')
@@ -436,8 +463,10 @@ class Clusttext():
             names = {label: ', '.join(words) or f'cluster {label}' for label, words in self.keywords(n=3).items()}
         elif isinstance(categories, str) and categories == 'topics':
             names = self._match_categories(labels, TOPICS)
+        elif use_llm:
+            names = self._llm_categories(labels, LLM(**kwargs), n_docs, n_chars)
         elif isinstance(categories, str):
-            raise ValueError(f'categories="{categories}" is unknown. Choose "keywords", "topics", a list or a dict.')
+            raise ValueError(f'categories="{categories}" is unknown. Choose "keywords", "topics", "llm", a list or a dict.')
         else:
             names = self._match_categories(labels, categories)
 
@@ -448,6 +477,31 @@ class Clusttext():
     def _get_categories(self):
         """Return the current name for each cluster label."""
         return {int(label): category for label, category in zip(self.results['labels'], self.results['categories'])}
+
+    def _llm_categories(self, labels, llm, n_docs, n_chars):
+        """Return for each cluster label the name that is given by the LLM."""
+        keywords = self.keywords()
+        names = {}
+        for label in tqdm(labels, disable=disable_tqdm(), desc='[clusttext]'):
+            words = list(keywords[label])
+            fallback = ', '.join(words[:3]) or f'cluster {label}'
+            # Noise has no common subject
+            if label == -1:
+                names[label] = fallback
+                continue
+            texts = [' '.join(self.results['text'][i].split())[:n_chars] for i in self._typical_documents(label)[:n_docs]]
+            names[label] = llm.name_cluster(words, texts, used=[name for key, name in names.items() if key != -1], language=self.params['language'])
+            if not names[label]:
+                logger.warning(f'The model gave no usable name for cluster [{label}]. The keywords are used instead.')
+                names[label] = fallback
+        # Clusters with the same name would be combined into one category
+        return dict(zip(names, _make_unique(names.values())))
+
+    def _typical_documents(self, label):
+        """Return the positions of the documents in the cluster. The document closest to the center comes first."""
+        members = np.where(self.results['labels'] == label)[0]
+        center = self.results['feat'][members].mean(axis=0, keepdims=True)
+        return members[np.argsort(distance.cdist(self.results['feat'][members], center).ravel(), kind='stable')]
 
     def _match_categories(self, labels, categories):
         """Return for each cluster label the category that is closest in meaning."""

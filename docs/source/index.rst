@@ -26,7 +26,7 @@ The aim of ``clusttext`` is to detect natural groups or clusters of documents on
 **Key Features:**
     - **Cluster documents**: Read txt, md, pdf and docx files, and determine the optimal number of clusters.
     - **Explore**: Interactive scatter plot that shows how documents are related, and word clouds per cluster.
-    - **Categories**: Label the clusters with keywords, known categories or your own names, without a large language model.
+    - **Categories**: Label the clusters with keywords, known categories or your own names. A large language model is optional.
     - **Find and predict**: Find similar documents and predict the category of new documents.
     - **Long documents**: Split documents into chapters or chunks, so that a document can have multiple categories.
 

@@ -12,6 +12,7 @@ pandas
 pypdf
 pypickle>=2.0.0
 python-docx>=1.2.0
+requests
 scikit-learn
 scipy
 stop-words
