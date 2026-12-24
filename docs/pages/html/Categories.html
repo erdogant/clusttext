@@ -1,0 +1,278 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keywords &mdash; clusttext clusttext documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e5c55224"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Find similar documents" href="Find.html" />
+    <link rel="prev" title="Silhouette" href="Cluster%20Evaluation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            clusttext
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+    
+              <p class="caption" role="heading"><span class="caption-text">Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Abstract.html">Abstract</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Abstract.html#schematic-overview">Schematic overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html">Installation Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#model2vec">Model2vec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Categories</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Keywords</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#word-clouds">Word clouds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#known-categories">Known categories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#general-topics">General topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#own-names">Own names</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clusttext.clusttext.html">API References</a></li>
+</ul>
+
+    <a href= "genindex.html">Index</a>
+  
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">clusttext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Keywords</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/Categories.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p>A cluster label is only a number. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.set_categories" title="clusttext.clusttext.Clusttext.set_categories"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.set_categories()</span></code></a> gives each cluster a name.
+This is done with word statistics or with the small embedding model. A large language model is not needed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
+
+<span class="c1"># Load 400 news articles in 5 categories</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://huggingface.co/datasets/SetFit/bbc-news/resolve/main/test.jsonl'</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][:</span><span class="mi">400</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="s1">'label_text'</span><span class="p">][:</span><span class="mi">400</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="keywords">
+<h1>Keywords<a class="headerlink" href="#keywords" title="Link to this heading"></a></h1>
+<p>By default, the category consists of the three words that describe the cluster best. The score of a word is the average TF-IDF in the cluster minus the average in all other clusters.
+A high score is thus for words that are used frequently inside the cluster but not outside the cluster.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'keywords'</span><span class="p">)</span>
+<span class="c1"># {0: 'mobile, technology, digital',</span>
+<span class="c1">#  1: 'labour, party, blair',</span>
+<span class="c1">#  2: 'shares, growth, economic',</span>
+<span class="c1">#  3: 'film, actor, actress',</span>
+<span class="c1">#  4: 'club, cup, win'}</span>
+
+<span class="c1"># The scores of the best words per cluster</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">keywords</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="c1"># {0: {'mobile': 0.035, 'technology': 0.035, 'digital': 0.032},</span>
+<span class="c1">#  1: {'labour': 0.044, 'party': 0.042, 'blair': 0.039},</span>
+<span class="c1">#  ...</span>
+</pre></div>
+</div>
+</section>
+<section id="word-clouds">
+<h1>Word clouds<a class="headerlink" href="#word-clouds" title="Link to this heading"></a></h1>
+<p>The keywords can be shown as word clouds. The larger the word, the better it describes the cluster.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">plot_wordcloud</span><span class="p">()</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id1">
+<caption><span class="caption-text">Word cloud per cluster.</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figCA0" src="_images/wordcloud.png" /></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="known-categories">
+<h1>Known categories<a class="headerlink" href="#known-categories" title="Link to this heading"></a></h1>
+<p>If you know which categories to expect, provide these as a list. Each cluster gets the category that is closest in meaning, which is determined with the embedding model.
+You do not need example documents.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
+<span class="c1"># {0: 'tech', 1: 'politics', 2: 'business', 3: 'entertainment', 4: 'sport'}</span>
+
+<span class="c1"># Compare with the true categories</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">])</span>
+<span class="c1">#                business  entertainment  politics  sport  tech</span>
+<span class="c1"># business             73              0        10      2     5</span>
+<span class="c1"># entertainment         0             72         5      0     4</span>
+<span class="c1"># politics             10              1        48      0     0</span>
+<span class="c1"># sport                 0              0         4     93     0</span>
+<span class="c1"># tech                  4              0         2      1    66</span>
+</pre></div>
+</div>
+<p>All 5 clusters got the correct name, and 88% of the articles are in the correct category.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is always a closest category, even if none of the categories fit. Check the keywords if you are not sure.</p>
+</div>
+</section>
+<section id="general-topics">
+<h1>General topics<a class="headerlink" href="#general-topics" title="Link to this heading"></a></h1>
+<p>If you do not know which categories to expect, use the built-in list of 17 general topics. This list is based on the <a class="reference external" href="https://iptc.org/standards/media-topics/">IPTC Media Topics</a>, a standard for news.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'topics'</span><span class="p">)</span>
+<span class="c1"># {0: 'science and technology',</span>
+<span class="c1">#  1: 'politics and government',</span>
+<span class="c1">#  2: 'economy, business and finance',</span>
+<span class="c1">#  3: 'arts, culture, entertainment and media',</span>
+<span class="c1">#  4: 'sport'}</span>
+</pre></div>
+</div>
+</section>
+<section id="own-names">
+<h1>Own names<a class="headerlink" href="#own-names" title="Link to this heading"></a></h1>
+<p>Finally, you can name the clusters yourself. Clusters that are not mentioned keep their name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s1">'gadgets'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'movies'</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>The names are used in the scatter plot, and in the functions <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">predict</span></code>, <code class="docutils literal notranslate"><span class="pre">documents</span></code> and <code class="docutils literal notranslate"><span class="pre">move_to_dir</span></code>.</p>
+<hr>
+<center>
+        <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+        <!-- Show an image ad -->
+        <!-- <div data-ea-publisher="erdogantgithubio" data-ea-type="image"></div> -->
+        <div data-ea-publisher="erdogantgithubio" data-ea-type="image" data-ea-style="stickybox"></div>
+</center>
+<hr></section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Cluster%20Evaluation.html" class="btn btn-neutral float-left" title="Silhouette" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Find.html" class="btn btn-neutral float-right" title="Find similar documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, Erdogan Taskesen.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
