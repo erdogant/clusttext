@@ -62,6 +62,8 @@ def test_few_documents(n, data):
 def test_cluster_again(params, model):
     assert len(model.cluster(**params)) == 30
     assert len(model.results['categories']) == 30
+    # The label -1 is only used for noise
+    assert ((model.results['labels'] == -1) == (model.results['categories'] == 'noise')).all()
 
 
 # %% Categories
@@ -112,6 +114,10 @@ def test_find_alpha(model, data):
 
 
 # %% Long documents
+def test_n_components(data):
+    assert Clusttext(method='bow', n_components=5).fit_transform(data[0])['feat'].shape == (30, 5)
+
+
 def test_split_document_has_multiple_categories(data, tmp_path):
     texts = [f"# Part A\n{make_text('sport', i)}\n# Part B\n{make_text('space', i)}" for i in range(5)] + [make_text('cooking', i) for i in range(5)]
     cl = Clusttext(method='tfidf', split='chapter')

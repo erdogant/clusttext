@@ -16,6 +16,7 @@ import pypickle
 from clusteval import clusteval
 from scipy.spatial import distance
 from sklearn.manifold import TSNE
+from threadpoolctl import threadpool_limits
 from tqdm import tqdm
 
 from clusttext import plots
@@ -76,6 +77,9 @@ class Clusttext():
             * 'chunk': Split into chunks of whole sentences.
     chunk_size : int, (default: 300)
         Maximum number of words per chunk when using split='chunk'.
+    n_components : int, (default: 50)
+        Number of components to which the word counts are reduced. Only used for 'bow' and 'tfidf'. A lower value, such
+        as the number of topics that you expect, gives fewer and broader clusters.
     params_preprocessing : dict, (default: None)
         Parameters for preprocessing(), such as {'remove_numbers': True, 'min_word_length': 3}
     ext : list, (default: ['txt', 'md', 'pdf', 'docx'])
@@ -135,6 +139,7 @@ class Clusttext():
                  model=None,
                  split=None,
                  chunk_size=300,
+                 n_components=50,
                  params_preprocessing=None,
                  ext=tuple(READERS),
                  verbose='info'):
@@ -145,7 +150,7 @@ class Clusttext():
         if not set(ext) <= set(READERS): raise ValueError(f'ext={ext} is not supported. Choose from {tuple(READERS)}')
 
         set_logger(verbose)
-        self.params = {'method': method, 'embedding': embedding, 'language': language, 'model': model, 'split': split, 'chunk_size': chunk_size, 'ext': ext}
+        self.params = {'method': method, 'embedding': embedding, 'language': language, 'model': model, 'split': split, 'chunk_size': chunk_size, 'n_components': n_components, 'ext': ext}
         self.params_preprocessing = {'language': language, **(params_preprocessing or {})}
         self.clean_init()
 
@@ -156,7 +161,7 @@ class Clusttext():
         self.results_find = {}
         self.params_clusteval = {}
         self.clusteval = None
-        self.extractor = get_extractor(self.params['method'], self.params['model'], self.params['language'])
+        self.extractor = get_extractor(self.params['method'], self.params['model'], self.params['language'], self.params['n_components'])
 
     def fit_transform(self, X, cluster='agglomerative', evaluate='silhouette', metric='euclidean', linkage='ward', min_clust=3, max_clust=25, cluster_space=None, black_list=None, recursive=True):
         """Group documents that are similar in content.
@@ -296,7 +301,9 @@ class Clusttext():
         if self.params['embedding'] is None: return X[:, :2]
         logger.info('Compute [tsne] embedding')
         perplexity = min(30, max(1, X.shape[0] // 3))
-        return TSNE(n_components=2, init='random', metric=metric, perplexity=perplexity, random_state=42).fit_transform(X)
+        # The coordinates depend on the number of cores. A single core gives the same results in each run.
+        with threadpool_limits(1):
+            return TSNE(n_components=2, init='pca', metric=metric, perplexity=perplexity, random_state=42).fit_transform(X)
 
     def cluster(self, cluster='agglomerative', evaluate='silhouette', metric='euclidean', linkage='ward', min_clust=3, max_clust=25, cluster_space=None):
         """Detect the optimal number of clusters.
@@ -307,7 +314,8 @@ class Clusttext():
         Parameters
         ----------
         cluster : str, (default: 'agglomerative')
-            'agglomerative', 'kmeans', 'dbscan' or 'hdbscan'
+            'agglomerative', 'kmeans', 'dbscan' or 'hdbscan'. The last one requires: pip install hdbscan
+            Documents that dbscan and hdbscan can not assign to a cluster have the label -1 and category 'noise'.
         evaluate : str, (default: 'silhouette')
             'silhouette', 'dbindex' or 'derivative'
         metric : str, (default: 'euclidean')
@@ -345,6 +353,8 @@ class Clusttext():
             self.clusteval = clusteval(cluster=cluster, evaluate=evaluate, metric=metric, linkage=linkage, min_clust=min_clust, max_clust=max_clust, verbose=get_logger())
             self.clusteval.fit(feat)
             labels = self.clusteval.results['labx']
+            # For kmeans, clusteval starts counting at -1. This label is only used for noise in case of (h)dbscan.
+            if cluster == 'kmeans': labels = np.unique(labels, return_inverse=True)[1]
 
         self._set_labels(labels)
         return self.results['labels']
@@ -431,6 +441,7 @@ class Clusttext():
         else:
             names = self._match_categories(labels, categories)
 
+        if -1 in names and not isinstance(categories, dict): names[-1] = 'noise'
         self.results['categories'] = np.array([names[label] for label in self.results['labels']], dtype=object)
         return names
 

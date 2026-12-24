@@ -33,7 +33,7 @@ WORD_PATTERN = r'(?u)\b[^\W\d_]{3,}\b'
 BERT_CHUNK_SIZE = 150
 
 
-def get_extractor(method, model=None, language='english'):
+def get_extractor(method, model=None, language='english', n_components=50):
     """Return the feature extractor for the method.
 
     Parameters
@@ -44,10 +44,12 @@ def get_extractor(method, model=None, language='english'):
         Name of the embedding model on Hugging Face. None selects the model that fits the language.
     language : str, (default: 'english')
         Language of the texts.
+    n_components : int, (default: 50)
+        Number of components for 'bow' and 'tfidf'.
 
     """
     if method in ('bow', 'tfidf'):
-        return CountFeatures(method, language)
+        return CountFeatures(method, language, n_components)
     return EmbeddingFeatures(method, model, language)
 
 
