@@ -1,5 +1,5 @@
 # %% Cluster the example documents
-from clusttext import Clusttext
+from clusttext import Clusttext, LLM
 
 cl = Clusttext()
 X, y = cl.import_example()
@@ -16,6 +16,21 @@ cl.dendrogram()
 cl.set_categories('topics')
 cl.set_categories(['space', 'hockey', 'medicine', 'cars', 'religion'])
 cl.scatter()
+
+# %% Find catagory labels based on LLM
+from clusttext import LLM
+
+# Ollama, with a lookup of the available models
+LLM(endpoint='http://localhost:1234/v1/').get_available_models()
+
+cl.set_categories('llm')
+
+# LM Studio at http://localhost:1234/v1/chat/completions
+cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='mistralai/mistral-small-3.2')
+
+# Cloud service with an API key
+# cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password='...')
+
 
 # %% Find similar documents and predict the category
 cl.find('The rocket was launched to the moon', k=5)
