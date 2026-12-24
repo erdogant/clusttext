@@ -20,12 +20,12 @@ The input can be a directory with files (txt, md, pdf, docx), a list of files, o
 The advantages of ``clusttext`` are:
 
     * It groups documents on their content and determines the number of clusters.
-    * It labels the clusters with categories, without the use of a large language model.
-    * It shows how documents are related in an interactive scatter plot.
+    * It labels the clusters with categories. A large language model is optional.
+    * It shows how documents are related in an interactive or static scatter plot.
     * It finds similar documents and predicts the category of new documents.
     * It can split long documents, so that one document can belong to multiple categories.
     * It contains well-known methods, from word counts (bag of words, TF-IDF) to pre-trained models (model2vec, BERT).
-    * Documents are processed on your own computer and are not uploaded.
+    * Documents are processed on your own computer and are not uploaded, unless you choose a large language model in the cloud.
 
 
 Schematic overview

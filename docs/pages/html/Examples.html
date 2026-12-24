@@ -110,6 +110,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#load-data-set">Load data set</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cluster-the-articles">Cluster the articles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#scatter-plot">Scatter plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#name-the-clusters-with-an-llm">Name the clusters with an LLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#typical-article-per-cluster">Typical article per cluster</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#compare-two-methods">Compare two methods</a></li>
 </ul>
@@ -189,7 +190,8 @@
 <section id="scatter-plot">
 <h2>Scatter plot<a class="headerlink" href="#scatter-plot" title="Link to this heading"></a></h2>
 <p>Each dot is an article and the color is the category. Articles that are close to each other have a similar content.
-Hover over a dot to see the name, category and first part of the text.</p>
+Hover over a dot to see the name, category and first part of the text. Click on a dot to see all its results, such as the cluster label, the categories and the categories of the LLM.
+These results can also be used in the menus on the left, for example to color or filter the dots. The buttons at the top switch between the t-SNE and PCA coordinates. All coordinates are scaled between 0 and 1.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
 
 <span class="c1"># Light theme and larger dots</span>
@@ -203,6 +205,39 @@ Hover over a dot to see the name, category and first part of the text.</p>
 </tr>
 </tbody>
 </table>
+<p>Use a static scatter plot for a report or paper. This is a matplotlib figure that is created with <a class="reference external" href="https://github.com/erdogant/scatterd">scatterd</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">)</span>
+
+<span class="c1"># Save the figure</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">,</span> <span class="n">filepath</span><span class="o">=</span><span class="s1">'c://temp//scatter.png'</span><span class="p">)</span>
+
+<span class="c1"># All parameters of scatterd can be used</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id2">
+<caption><span class="caption-text">Static scatter plot of 400 news articles.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figE2" src="_images/scatter_static.png" /></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="name-the-clusters-with-an-llm">
+<h2>Name the clusters with an LLM<a class="headerlink" href="#name-the-clusters-with-an-llm" title="Link to this heading"></a></h2>
+<p>A large language model (LLM) can think of a name for each cluster. This example requires <a class="reference external" href="https://lmstudio.ai">LM Studio</a> on your own computer. Other services are described in the section <a class="reference internal" href="Categories.html#large-language-model"><span class="std std-ref">Large language model</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+
+<span class="c1"># Look up the available models</span>
+<span class="n">LLM</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:1234/v1/'</span><span class="p">)</span><span class="o">.</span><span class="n">get_available_models</span><span class="p">()</span>
+
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:1234/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'openai/gpt-oss-20b'</span><span class="p">)</span>
+
+<span class="c1"># The other categories do not change</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories_llm'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">])</span>
+</pre></div>
+</div>
 </section>
 <section id="typical-article-per-cluster">
 <h2>Typical article per cluster<a class="headerlink" href="#typical-article-per-cluster" title="Link to this heading"></a></h2>
@@ -219,8 +254,8 @@ Hover over a dot to see the name, category and first part of the text.</p>
 <span class="n">cl_tfidf</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">'tfidf.html'</span><span class="p">,</span> <span class="n">dark_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
-<table class="docutils align-center" id="id2">
-<caption><span class="caption-text">Scatter plot with the method tfidf.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<table class="docutils align-center" id="id3">
+<caption><span class="caption-text">Scatter plot with the method tfidf.</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
 <tbody>
 <tr class="row-odd"><td><p><img alt="figE1" src="_images/scatter_tfidf.png" /></p></td>
 </tr>

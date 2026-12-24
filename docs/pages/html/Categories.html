@@ -86,7 +86,11 @@
 <li class="toctree-l1"><a class="reference internal" href="#word-clouds">Word clouds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#known-categories">Known categories</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#general-topics">General topics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#large-language-model">Large language model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#large-language-model">Large language model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#results-of-the-llm">Results of the LLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-services">Other services</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="#own-names">Own names</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
@@ -147,7 +151,7 @@
            <div itemprop="articleBody">
              
   <p>A cluster label is only a number. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.set_categories" title="clusttext.clusttext.Clusttext.set_categories"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.set_categories()</span></code></a> gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used.</p>
+This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used, see the section <a class="reference internal" href="#large-language-model"><span class="std std-ref">Large language model</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
@@ -186,8 +190,8 @@ A high score is thus for words that are used frequently inside the cluster but n
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_wordcloud</span><span class="p">()</span>
 </pre></div>
 </div>
-<table class="docutils align-center" id="id1">
-<caption><span class="caption-text">Word cloud per cluster.</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<table class="docutils align-center" id="id2">
+<caption><span class="caption-text">Word cloud per cluster.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
 <tbody>
 <tr class="row-odd"><td><p><img alt="figCA0" src="_images/wordcloud.png" /></p></td>
 </tr>
@@ -230,10 +234,19 @@ You do not need example documents.</p>
 </div>
 </section>
 <section id="large-language-model">
-<h1>Large language model<a class="headerlink" href="#large-language-model" title="Link to this heading"></a></h1>
+<span id="id1"></span><h1>Large language model<a class="headerlink" href="#large-language-model" title="Link to this heading"></a></h1>
 <p>A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
 By default, a connection is made with <a class="reference external" href="https://lmstudio.ai">LM Studio</a> on your own computer. The model that is loaded is used automatically.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+
+<span class="c1"># LM Studio, with a lookup of the available models</span>
+<span class="n">LLM</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:1234/v1/'</span><span class="p">)</span><span class="o">.</span><span class="n">get_available_models</span><span class="p">()</span>
+
+<span class="c1"># Use the model that is loaded in LM Studio at http://localhost:1234/v1/chat/completions</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">)</span>
+
+<span class="c1"># Or choose the model</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:1234/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'openai/gpt-oss-20b'</span><span class="p">)</span>
 
 <span class="c1"># Example of the names by a small model (Qwen2.5-1.5B-Instruct)</span>
 <span class="c1"># {0: 'Electronic industry',</span>
@@ -246,10 +259,29 @@ By default, a connection is made with <a class="reference external" href="https:
 <span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">n_docs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_chars</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. First look up the available models:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+<section id="results-of-the-llm">
+<h2>Results of the LLM<a class="headerlink" href="#results-of-the-llm" title="Link to this heading"></a></h2>
+<p>The names are stored in <code class="docutils literal notranslate"><span class="pre">cl.results['categories_llm']</span></code>. The names in <code class="docutils literal notranslate"><span class="pre">cl.results['categories']</span></code> do not change, so that both can be compared.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories_llm'</span><span class="p">])</span>
 
-<span class="n">endpoint</span> <span class="o">=</span> <span class="s1">'http://localhost:11434/v1/chat/completions'</span>
+<span class="c1"># Both names are shown in the interactive scatter plot</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
+
+<span class="c1"># Color the dots of the static scatter plot on the names of the LLM</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories_llm'</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The functions <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">predict</span></code>, <code class="docutils literal notranslate"><span class="pre">documents</span></code> and <code class="docutils literal notranslate"><span class="pre">move_to_dir</span></code> use the names in <code class="docutils literal notranslate"><span class="pre">categories</span></code>. Use the names of the LLM in these functions as following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">)</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The names of the LLM are removed when you cluster again, because these belong to the previous clusters.</p>
+</section>
+<section id="other-services">
+<h2>Other services<a class="headerlink" href="#other-services" title="Link to this heading"></a></h2>
+<p>All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. This example is for Ollama, which uses another port than LM Studio:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">endpoint</span> <span class="o">=</span> <span class="s1">'http://localhost:11434/v1/chat/completions'</span>
 <span class="n">LLM</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">get_available_models</span><span class="p">()</span>
 
 <span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'llama3.2'</span><span class="p">)</span>
@@ -275,13 +307,14 @@ By default, a connection is made with <a class="reference external" href="https:
 The names can differ between runs.</p>
 </div>
 </section>
+</section>
 <section id="own-names">
 <h1>Own names<a class="headerlink" href="#own-names" title="Link to this heading"></a></h1>
 <p>Finally, you can name the clusters yourself. Clusters that are not mentioned keep their name.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s1">'gadgets'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'movies'</span><span class="p">})</span>
 </pre></div>
 </div>
-<p>The names are used in the scatter plot, and in the functions <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">predict</span></code>, <code class="docutils literal notranslate"><span class="pre">documents</span></code> and <code class="docutils literal notranslate"><span class="pre">move_to_dir</span></code>.</p>
+<p>The names are stored in <code class="docutils literal notranslate"><span class="pre">cl.results['categories']</span></code>. These are used in the scatter plot, and in the functions <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">predict</span></code>, <code class="docutils literal notranslate"><span class="pre">documents</span></code> and <code class="docutils literal notranslate"><span class="pre">move_to_dir</span></code>.</p>
 <hr>
 <center>
         <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>

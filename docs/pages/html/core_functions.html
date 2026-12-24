@@ -60,6 +60,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Main functions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#fit-and-transform">Fit and transform</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#embedding">Embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#unique">unique</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#move-to-dir">move_to_dir</a></li>
 </ul>
@@ -181,16 +182,19 @@
 <tr class="row-even"><td><p>set_categories()</p></td>
 <td><p>Give each cluster a name.</p></td>
 </tr>
-<tr class="row-odd"><td><p>documents()</p></td>
+<tr class="row-odd"><td><p>scatter()</p></td>
+<td><p>Interactive or static scatter plot of the documents.</p></td>
+</tr>
+<tr class="row-even"><td><p>documents()</p></td>
 <td><p>Summarize the categories per document.</p></td>
 </tr>
-<tr class="row-even"><td><p>find()</p></td>
+<tr class="row-odd"><td><p>find()</p></td>
 <td><p>Find the most similar documents for a new document.</p></td>
 </tr>
-<tr class="row-odd"><td><p>predict()</p></td>
+<tr class="row-even"><td><p>predict()</p></td>
 <td><p>Predict the category of a new document.</p></td>
 </tr>
-<tr class="row-even"><td><p>move_to_dir()</p></td>
+<tr class="row-odd"><td><p>move_to_dir()</p></td>
 <td><p>Copy or move the files into one directory per category.</p></td>
 </tr>
 </tbody>
@@ -243,6 +247,24 @@
 <span class="c1"># categories : Name of the cluster</span>
 </pre></div>
 </div>
+<p>Some results are only added after using another function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># categories_llm : Name of the cluster given by the LLM, after cl.set_categories('llm')</span>
+<span class="c1"># xycoord_tsne   : t-SNE coordinates, after cl.scatter() if embedding is not 'tsne'</span>
+<span class="c1"># xycoord_pca    : PCA coordinates, after cl.scatter() if embedding is not 'pca'</span>
+</pre></div>
+</div>
+</section>
+<section id="embedding">
+<h2>Embedding<a class="headerlink" href="#embedding" title="Link to this heading"></a></h2>
+<p>The features are mapped to x,y coordinates for the scatter plot. The method is set during initialization.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Default: documents that are similar are placed close to each other</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'tsne'</span><span class="p">)</span>
+
+<span class="c1"># The two principal components with the most variation. Faster, but clusters can overlap</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'pca'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For the methods <em>bow</em> and <em>tfidf</em>, the clusters are by default also detected on these coordinates. The clusters can thus change with another embedding. Use <code class="docutils literal notranslate"><span class="pre">cluster_space='high'</span></code> to cluster on the features.</p>
 </section>
 <section id="unique">
 <h2>unique<a class="headerlink" href="#unique" title="Link to this heading"></a></h2>

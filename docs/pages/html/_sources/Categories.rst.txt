@@ -1,5 +1,5 @@
 A cluster label is only a number. The function :func:`clusttext.clusttext.Clusttext.set_categories` gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used.
+This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used, see the section :ref:`large_language_model`.
 
 .. code:: python
 
@@ -98,6 +98,9 @@ If you do not know which categories to expect, use the built-in list of 17 gener
     #  4: 'sport'}
 
 
+
+.. _large_language_model:
+
 Large language model
 ####################
 
@@ -106,7 +109,16 @@ By default, a connection is made with `LM Studio <https://lmstudio.ai>`_ on your
 
 .. code:: python
 
+    from clusttext import LLM
+
+    # LM Studio, with a lookup of the available models
+    LLM(endpoint='http://localhost:1234/v1/').get_available_models()
+
+    # Use the model that is loaded in LM Studio at http://localhost:1234/v1/chat/completions
     cl.set_categories('llm')
+
+    # Or choose the model
+    cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='openai/gpt-oss-20b')
 
     # Example of the names by a small model (Qwen2.5-1.5B-Instruct)
     # {0: 'Electronic industry',
@@ -118,11 +130,38 @@ By default, a connection is made with `LM Studio <https://lmstudio.ai>`_ on your
     # Read more documents per cluster, and a larger part of each document
     cl.set_categories('llm', n_docs=5, n_chars=2000)
 
-All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. First look up the available models:
+
+Results of the LLM
+^^^^^^^^^^^^^^^^^^
+
+The names are stored in ``cl.results['categories_llm']``. The names in ``cl.results['categories']`` do not change, so that both can be compared.
 
 .. code:: python
 
-    from clusttext import LLM
+    pd.crosstab(cl.results['categories'], cl.results['categories_llm'])
+
+    # Both names are shown in the interactive scatter plot
+    cl.scatter()
+
+    # Color the dots of the static scatter plot on the names of the LLM
+    cl.scatter('static', labels=cl.results['categories_llm'])
+
+The functions ``find``, ``predict``, ``documents`` and ``move_to_dir`` use the names in ``categories``. Use the names of the LLM in these functions as following:
+
+.. code:: python
+
+    names = cl.set_categories('llm')
+    cl.set_categories(names)
+
+The names of the LLM are removed when you cluster again, because these belong to the previous clusters.
+
+
+Other services
+^^^^^^^^^^^^^^
+
+All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. This example is for Ollama, which uses another port than LM Studio:
+
+.. code:: python
 
     endpoint = 'http://localhost:11434/v1/chat/completions'
     LLM(endpoint=endpoint).get_available_models()
@@ -160,7 +199,7 @@ Finally, you can name the clusters yourself. Clusters that are not mentioned kee
 
     cl.set_categories({0: 'gadgets', 3: 'movies'})
 
-The names are used in the scatter plot, and in the functions ``find``, ``predict``, ``documents`` and ``move_to_dir``.
+The names are stored in ``cl.results['categories']``. These are used in the scatter plot, and in the functions ``find``, ``predict``, ``documents`` and ``move_to_dir``.
 
 
 .. include:: add_bottom.add
