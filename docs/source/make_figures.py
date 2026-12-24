@@ -133,6 +133,8 @@ def news_articles(X, y, X_new, y_new):
     cl.plot_wordcloud()
     save_figure('wordcloud.png')
     save_scatter(cl, 'scatter_model2vec', hover=cl.results_unique['idx'][-1])
+    cl.scatter('static', title='')
+    save_figure('scatter_static.png')
 
     columns = ['filename', 'category', 'distance', 'y_proba', 'idx']
     print(cl.find('The striker scored twice in the final', k=5, alpha=None)['text_0'][columns].round(3))

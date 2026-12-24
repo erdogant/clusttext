@@ -50,8 +50,10 @@ def server():
 
 
 def test_clusters_are_named(server, model, data):
+    before = model.results['categories'].tolist()
     names = model.set_categories('llm', endpoint=server.url, n_docs=2, n_chars=100)
-    assert model.results['categories'].tolist() == data[1]
+    assert model.results['categories_llm'].tolist() == data[1]
+    assert model.results['categories'].tolist() == before
     assert sorted(names.values()) == sorted(TOPIC_WORDS)
 
     chats = [body for path, _, body in server.received if path == '/v1/chat/completions']
@@ -71,6 +73,17 @@ def test_unusable_and_equal_names(server, model):
     assert list(model.set_categories('llm', endpoint=server.url).values()) == ['same', 'same (2)', 'same (3)']
 
 
+def test_use_names_of_llm(server, model, data):
+    names = model.set_categories('llm', endpoint=server.url)
+    model.set_categories(names)
+    assert model.results['categories'].tolist() == data[1]
+    # Other names do not change those of the LLM, but new clusters do not have a name yet
+    model.set_categories('keywords')
+    assert model.results['categories_llm'].tolist() == data[1]
+    model.cluster(cluster='kmeans')
+    assert 'categories_llm' not in model.results
+
+
 def test_noise_is_not_named(server, model):
     model.results['labels'][:10] = -1
     assert model.set_categories('llm', endpoint=server.url)[-1] == 'noise'
@@ -87,6 +100,7 @@ def test_errors_keep_the_categories(server, model):
     with pytest.raises(TypeError):
         model.set_categories('keywords', password='secret')
     assert model.results['categories'].tolist() == before
+    assert 'categories_llm' not in model.results
 
 
 def test_login(server, tmp_path, monkeypatch):

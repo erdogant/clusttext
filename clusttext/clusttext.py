@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import pypickle
 from clusteval import clusteval
+from pca import pca
 from scipy.spatial import distance
 from sklearn.manifold import TSNE
 from threadpoolctl import threadpool_limits
@@ -29,7 +30,11 @@ from clusttext.utils import disable_tqdm, get_logger, import_example, listdir, m
 logger = logging.getLogger(__name__)
 
 METHODS = ('bow', 'tfidf', 'model2vec', 'bert')
+EMBEDDINGS = ('tsne', 'pca', None)
+EMBEDDING_NAMES = {'tsne': 't-SNE', 'pca': 'PCA', None: 'Feature'}
 SPLITS = (None, 'chapter', 'chunk')
+# Results with one value per document, in the order in which these are shown in the interactive scatter plot
+PROPERTIES = ('filenames', 'labels', 'categories', 'categories_llm', 'document', 'pathnames', 'text', 'clean')
 
 # General topics, based on the top level of the IPTC Media Topics: https://iptc.org/standards/media-topics/
 TOPICS = ('arts, culture, entertainment and media', 'conflict, war and peace', 'crime, law and justice',
@@ -50,7 +55,7 @@ class Clusttext():
     * Step 3. Feature-extraction.
         Each text is converted into numerical features with word counts or a pre-trained model.
     * Step 4. Embedding.
-        The features are mapped to x,y coordinates using t-SNE for the scatter plot.
+        The features are mapped to x,y coordinates using t-SNE or PCA for the scatter plot.
     * Step 5. Cluster evaluation.
         The optimal number of clusters is determined, and each cluster is labeled with a category.
 
@@ -64,7 +69,8 @@ class Clusttext():
             * 'bert': BERT model that also uses the context of words. Requires: pip install clusttext[bert]
     embedding : str, (default: 'tsne')
         Method for the x,y coordinates.
-            * 'tsne'
+            * 'tsne': Documents that are similar are placed close to each other.
+            * 'pca': The two principal components with the most variation. Faster, but clusters can overlap.
             * None: Use the first two features.
     language : str, (default: 'english')
         Language of the documents, such as 'english' or 'dutch'. This sets the stopwords. For all languages except
@@ -101,6 +107,8 @@ class Clusttext():
             * 'xycoord': x,y coordinates.
             * 'labels': Cluster labels.
             * 'categories': Name of the cluster.
+            * 'categories_llm': Name of the cluster given by the LLM. Only available after set_categories('llm').
+            * 'xycoord_tsne', 'xycoord_pca': x,y coordinates per method. Available after these are used in scatter().
     results_unique : dict
         The most typical document per cluster, see unique().
     results_find : dict
@@ -121,6 +129,7 @@ class Clusttext():
     >>>
     >>> # Insights
     >>> cl.scatter()
+    >>> cl.scatter('static')
     >>> cl.plot_wordcloud()
     >>> cl.keywords()
     >>>
@@ -146,7 +155,7 @@ class Clusttext():
                  verbose='info'):
         """Initialize clusttext with user-defined parameters."""
         if method not in METHODS: raise ValueError(f'method="{method}" is unknown. Choose from {METHODS}')
-        if embedding not in ('tsne', None): raise ValueError(f'embedding="{embedding}" is unknown. Choose "tsne" or None')
+        if embedding not in EMBEDDINGS: raise ValueError(f'embedding="{embedding}" is unknown. Choose from {EMBEDDINGS}')
         if split not in SPLITS: raise ValueError(f'split="{split}" is unknown. Choose from {SPLITS}')
         if not set(ext) <= set(READERS): raise ValueError(f'ext={ext} is not supported. Choose from {tuple(READERS)}')
 
@@ -282,7 +291,7 @@ class Clusttext():
         logger.info(f"Extracted features using [{self.params['method']}]: samples={feat.shape[0]}, features={feat.shape[1]}")
         return feat
 
-    def embedding(self, X, metric='euclidean'):
+    def embedding(self, X, metric='euclidean', method='default'):
         """Compute the x,y coordinates for the features.
 
         Parameters
@@ -290,7 +299,10 @@ class Clusttext():
         X : np.ndarray
             Features [samples x features].
         metric : str, (default: 'euclidean')
-            Distance measure, such as 'euclidean' or 'cosine'.
+            Distance measure, such as 'euclidean' or 'cosine'. Only used for 'tsne'.
+        method : str, (default: 'default')
+            'tsne', 'pca' or None, see the parameter "embedding" of Clusttext. The default is the method that is set
+            during initialization.
 
         Returns
         -------
@@ -298,13 +310,27 @@ class Clusttext():
             Coordinates [samples x 2].
 
         """
+        if method == 'default': method = self.params['embedding']
+        if method not in EMBEDDINGS: raise ValueError(f'method="{method}" is unknown. Choose from {EMBEDDINGS}')
         if X.shape[0] < 3: return np.zeros((X.shape[0], 2))
-        if self.params['embedding'] is None: return X[:, :2]
-        logger.info('Compute [tsne] embedding')
+        if method is None: return X[:, :2]
+        logger.info(f'Compute [{method}] embedding')
+        if method == 'pca':
+            n_components = min(2, X.shape[1])
+            model = pca(n_components=n_components, detect_outliers=None, random_state=42, verbose='warning')
+            xycoord = model.fit_transform(X)['PC'].values
+            return np.pad(xycoord, ((0, 0), (0, 2 - n_components)))
         perplexity = min(30, max(1, X.shape[0] // 3))
         # The coordinates depend on the number of cores. A single core gives the same results in each run.
         with threadpool_limits(1):
             return TSNE(n_components=2, init='pca', metric=metric, perplexity=perplexity, random_state=42).fit_transform(X)
+
+    def _get_xycoord(self, method):
+        """Return the x,y coordinates for 'tsne' or 'pca'. These are computed once and stored in the results."""
+        if method == self.params['embedding']: return self.results['xycoord']
+        key = f'xycoord_{method}'
+        if key not in self.results: self.results[key] = self.embedding(self.results['feat'], metric=self.params_clusteval['metric'], method=method)
+        return self.results[key]
 
     def cluster(self, cluster='agglomerative', evaluate='silhouette', metric='euclidean', linkage='ward', min_clust=3, max_clust=25, cluster_space=None):
         """Detect the optimal number of clusters.
@@ -363,6 +389,8 @@ class Clusttext():
     def _set_labels(self, labels):
         """Store the cluster labels and everything that depends on it."""
         self.results['labels'] = np.asarray(labels)
+        # These names belong to the previous clusters
+        self.results.pop('categories_llm', None)
         self.set_categories()
         self.unique()
 
@@ -411,7 +439,7 @@ class Clusttext():
         categories : str, list or dict, (default: 'keywords')
             * 'keywords': The three words that describe the cluster best.
             * 'topics': The best match with 17 general topics, such as 'sport' and 'health'.
-            * 'llm': A large language model (LLM) thinks of a name, based on the keywords and the most typical documents.
+            * 'llm': A large language model (LLM) thinks of a name, based on the keywords and the most typical documents. The names are stored in results['categories_llm'], and results['categories'] does not change.
             * ['invoice', 'contract', ...]: The best match with these known categories. A few words work better than one word. Clusters with the same best match are combined into one category.
             * {0: 'invoice', 1: 'contract', ...}: Your own name per cluster label. Other clusters keep their name.
         n_docs : int, (default: 3)
@@ -442,7 +470,11 @@ class Clusttext():
         Examples
         --------
         >>> # LM Studio on your own computer
-        >>> cl.set_categories('llm')
+        >>> names = cl.set_categories('llm')
+        >>> cl.results['categories_llm']
+        >>>
+        >>> # Use the names of the LLM also in the other functions, such as find() and predict()
+        >>> cl.set_categories(names)
         >>>
         >>> # Ollama
         >>> cl.set_categories('llm', endpoint='http://localhost:11434/v1/chat/completions', model='llama3.2')
@@ -471,7 +503,7 @@ class Clusttext():
             names = self._match_categories(labels, categories)
 
         if -1 in names and not isinstance(categories, dict): names[-1] = 'noise'
-        self.results['categories'] = np.array([names[label] for label in self.results['labels']], dtype=object)
+        self.results['categories_llm' if use_llm else 'categories'] = np.array([names[label] for label in self.results['labels']], dtype=object)
         return names
 
     def _get_categories(self):
@@ -623,34 +655,60 @@ class Clusttext():
         feat = self.extractor.transform(new['clean'])
         return new, distance.cdist(feat, self.results['feat'], metric=self.params_clusteval['metric'])
 
-    def scatter(self, size=6, cmap='tab10', title='Clusttext', filepath='clusttext.html', showfig=True, **kwargs):
-        """Create an interactive scatter plot with d3blocks.
+    def scatter(self, kind='interactive', size=None, cmap='tab10', title='Clusttext', filepath=None, showfig=True, **kwargs):
+        """Create an interactive or static scatter plot.
 
-        Each dot is a document (or a part of it) and the color is the category. Hover over a dot to see the file name,
-        the category and the first part of the text.
+        Each dot is a document (or a part of it) and the color is the category.
 
         Parameters
         ----------
-        size : int, (default: 6)
-            Size of the dots.
+        kind : str, (default: 'interactive')
+            * 'interactive': Plot in the browser with d3blocks. Hover over a dot to see the file name, the category and the first part of the text. Click on a dot to see all its results. Switch between the t-SNE and PCA coordinates at the top.
+            * 'static': Matplotlib figure with scatterd. The coordinates are those of the parameter "embedding" of Clusttext.
+        size : int, (default: None)
+            Size of the dots. None uses 6 for 'interactive' and 100 for 'static'.
         cmap : str, (default: 'tab10')
             Colormap for the categories.
         title : str, (default: 'Clusttext')
-            Title of the browser tab.
-        filepath : str, (default: 'clusttext.html')
-            Path to the html file. A name without directory is stored in the temporary directory.
+            Title of the browser tab or the figure.
+        filepath : str, (default: None)
+            * 'interactive': Path to the html file. None uses 'clusttext.html'. A name without directory is stored in the temporary directory.
+            * 'static': Path to the image, such as 'c://temp//scatter.png'. None does not save the figure.
         showfig : bool, (default: True)
-            Open the plot in the browser.
+            * 'interactive': Open the plot in the browser.
+            * 'static': False closes the figure, so that it is not shown.
         **kwargs
-            All other parameters of D3Blocks().scatter(), such as dark_mode=False
+            All other parameters of D3Blocks().scatter() or scatterd(), such as dark_mode=False for 'interactive' and
+            density=True for 'static'.
 
         Returns
         -------
-        D3Blocks object
+        D3Blocks object for 'interactive', or tuple (fig, ax) for 'static'
+
+        Examples
+        --------
+        >>> cl.scatter()
+        >>> fig, ax = cl.scatter('static')
+        >>>
+        >>> # Color the dots on the names of the LLM
+        >>> cl.scatter('static', labels=cl.results['categories_llm'])
 
         """
+        if kind not in ('interactive', 'static'): raise ValueError(f'kind="{kind}" is unknown. Choose "interactive" or "static".')
         self._check_status()
-        return plots.scatter(self.results['xycoord'], self.results['filenames'], self.results['categories'], self.results['text'], size=size, cmap=cmap, title=title, filepath=filepath, showfig=showfig, **kwargs)
+        embedding = self.params['embedding']
+        if kind == 'static':
+            return plots.scatter_static(self.results['xycoord'], self.results['categories'], EMBEDDING_NAMES[embedding], size=size or 100, cmap=cmap, title=title, filepath=filepath, showfig=showfig, **kwargs)
+
+        # The coordinates that are chosen by the user are shown first
+        methods = sorted(('tsne', 'pca'), key=lambda method: method != embedding)
+        xycoords = {EMBEDDING_NAMES[method]: self._get_xycoord(method) for method in methods}
+        if embedding is None: xycoords = {EMBEDDING_NAMES[None]: self.results['xycoord'], **xycoords}
+        return plots.scatter(xycoords, self._get_properties(), size=size or 6, cmap=cmap, title=title, filepath=filepath or 'clusttext.html', showfig=showfig, **kwargs)
+
+    def _get_properties(self):
+        """Return a dataframe with all results that have one value per document."""
+        return pd.DataFrame({key: self.results[key] for key in PROPERTIES if key in self.results})
 
     def plot_wordcloud(self, n=50, cmap='viridis', figsize=(15, 10)):
         """Plot a word cloud per cluster. The larger the word, the better it describes the cluster.

@@ -15,6 +15,10 @@ Added
 * Feature methods bow, tfidf, model2vec and bert
 * Categories from keywords, known categories or own names
 * Categories from a large language model with ``set_categories('llm')``, on your own computer or in the cloud
+* Names of the LLM are stored in ``results['categories_llm']`` and do not overwrite ``results['categories']``
+* Embedding with PCA: ``Clusttext(embedding='pca')``
+* Static scatter plot with ``scatter('static')``
+* Interactive scatter plot with t-SNE and PCA coordinates, and all results per document
 * Interactive scatter plot, word clouds, find and predict
 * Split long documents into chapters or chunks
 * Documentation pages, and the script ``docs/make_figures.py`` to create the figures and result tables

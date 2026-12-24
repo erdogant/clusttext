@@ -29,7 +29,7 @@ New documents can be compared with the clustered documents to find similar ones 
 | Feature | Function | Description |
 |--------|-------------|-------------|
 | **Cluster** | `fit_transform()` | Cluster a directory with `.txt`, `.md`, `.pdf` and `.docx` files, or a list of texts. |
-| **Explore** | `scatter()` | Interactive scatter plot with [d3blocks](https://github.com/d3blocks/d3blocks) that shows how documents are related. |
+| **Explore** | `scatter()` | Interactive scatter plot with [d3blocks](https://github.com/d3blocks/d3blocks), or static with [scatterd](https://github.com/erdogant/scatterd), that shows how documents are related. |
 | **Categories** | `set_categories()` | Label the clusters with keywords, known categories, your own names, or optionally with a large language model (LLM). |
 | **Describe** | `keywords()`, `plot_wordcloud()`, `unique()` | The most descriptive words and the most typical document per cluster. |
 | **Find** | `find()`, `plot_find()` | Find the documents that are most similar to a new document or text. |
@@ -53,7 +53,7 @@ The documents are processed in these steps:
 1. **Import:** the text is read from the files. Long documents can be split into chapters or chunks.
 2. **Pre-processing:** noise such as web addresses is removed.
 3. **Features:** each text is converted into numbers with one of the methods below.
-4. **Embedding:** t-SNE maps the features to x,y coordinates for the scatter plot.
+4. **Embedding:** t-SNE or [PCA](https://github.com/erdogant/pca) maps the features to x,y coordinates for the scatter plot.
 5. **Clusters:** [clusteval](https://github.com/erdogant/clusteval) determines the optimal number of clusters.
 
 | Method | Description | Download at first use (English) |
@@ -110,6 +110,8 @@ clusttext install skill --harness claude              # unchanged original behav
 from clusttext import Clusttext
 
 cl = Clusttext()
+# Or use PCA instead of t-SNE for the coordinates in the scatter plot
+# cl = Clusttext(embedding='pca')
 
 # Path to a directory with documents
 results = cl.fit_transform('c://temp//documents')
@@ -118,8 +120,11 @@ results = cl.fit_transform('c://temp//documents')
 X, y = cl.import_example()
 results = cl.fit_transform(X)
 
-# Interactive scatter plot. Hover over a dot to see the document.
+# Interactive scatter plot. Hover over a dot to see the document, and switch between t-SNE and PCA.
 cl.scatter()
+
+# Static scatter plot (matplotlib)
+fig, ax = cl.scatter('static')
 ```
 
 ##### Label the clusters with categories
@@ -154,7 +159,13 @@ import os
 from clusttext import LLM
 
 # Default: LM Studio on your own computer (http://localhost:1234/v1/chat/completions)
-cl.set_categories('llm')
+names = cl.set_categories('llm')
+
+# The names are stored in a separate key. cl.results['categories'] does not change.
+cl.results['categories_llm']
+
+# Use the names also in find(), predict(), documents() and move_to_dir()
+cl.set_categories(names)
 
 # Look up the available models. This example is for Ollama.
 endpoint = 'http://localhost:11434/v1/chat/completions'

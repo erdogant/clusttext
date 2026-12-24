@@ -19,6 +19,8 @@ Main functions
      - Find the words that describe each cluster best.
    * - set_categories()
      - Give each cluster a name.
+   * - scatter()
+     - Interactive or static scatter plot of the documents.
    * - documents()
      - Summarize the categories per document.
    * - find()
@@ -77,6 +79,30 @@ The results are returned as a dictionary, and are also stored in ``cl.results``.
     # xycoord    : Coordinates of the documents in the scatter plot
     # labels     : Cluster labels
     # categories : Name of the cluster
+
+Some results are only added after using another function:
+
+.. code:: python
+
+    # categories_llm : Name of the cluster given by the LLM, after cl.set_categories('llm')
+    # xycoord_tsne   : t-SNE coordinates, after cl.scatter() if embedding is not 'tsne'
+    # xycoord_pca    : PCA coordinates, after cl.scatter() if embedding is not 'pca'
+
+
+Embedding
+^^^^^^^^^^^^^^
+
+The features are mapped to x,y coordinates for the scatter plot. The method is set during initialization.
+
+.. code:: python
+
+    # Default: documents that are similar are placed close to each other
+    cl = Clusttext(embedding='tsne')
+
+    # The two principal components with the most variation. Faster, but clusters can overlap
+    cl = Clusttext(embedding='pca')
+
+For the methods *bow* and *tfidf*, the clusters are by default also detected on these coordinates. The clusters can thus change with another embedding. Use ``cluster_space='high'`` to cluster on the features.
 
 
 unique

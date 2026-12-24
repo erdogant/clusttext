@@ -1,8 +1,11 @@
+import json
 import os
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.decomposition import PCA
 from sklearn.metrics import adjusted_rand_score
 
 from clusttext import Clusttext, import_example
@@ -51,11 +54,26 @@ def test_topics_are_found(method, data):
 
 
 @pytest.mark.parametrize('n', [1, 2, 3, 4, 5])
-def test_few_documents(n, data):
+def test_few_documents(n, data, tmp_path):
     cl = Clusttext(method='tfidf')
     results = cl.fit_transform(data[0][::7][:n])
     assert len(results['labels']) == n
     assert len(cl.predict(data[0][0])) == 1
+    cl.scatter(filepath=str(tmp_path / 'scatter.html'), showfig=False)
+    cl.scatter('static', showfig=False)
+
+
+def test_pca(data):
+    cl = Clusttext(method='tfidf', embedding='pca')
+    results = cl.fit_transform(data[0])
+    expected = PCA(2).fit_transform(results['feat'])
+    assert np.allclose(np.abs(results['xycoord']), np.abs(expected), atol=1e-6)
+    assert adjusted_rand_score(data[1], results['labels']) == 1
+    # Other methods, and features with a single column
+    assert cl.embedding(results['feat'], method='tsne').shape == (30, 2)
+    assert cl.embedding(results['feat'][:, :1]).shape == (30, 2)
+    with pytest.raises(ValueError):
+        cl.embedding(results['feat'], method='umap')
 
 
 @pytest.mark.parametrize('params', [{'cluster': 'kmeans'}, {'cluster': 'dbscan'}, {'metric': 'cosine', 'linkage': 'average'}, {'cluster_space': 'high'}])
@@ -132,13 +150,54 @@ def test_split_document_has_multiple_categories(data, tmp_path):
 
 
 # %% Plots
-def test_scatter(model, tmp_path):
-    model.results['text'][0] = '<script>alert("x")</script>'
-    filepath = tmp_path / 'scatter.html'
-    model.scatter(filepath=str(filepath), showfig=False)
+def _get_rows(filepath):
+    """Return the data of the interactive scatter plot, with one row per document."""
     html = filepath.read_text(encoding='utf-8')
-    assert 'text_29' in html
-    assert '<script>alert("x")' not in html
+    return json.loads(html.split('var jsonData = ')[1].split(';\n')[0]), html
+
+
+@pytest.mark.parametrize('embedding, names', [('tsne', ['t-SNE', 'PCA']), ('pca', ['PCA', 't-SNE']), (None, ['Feature', 't-SNE', 'PCA'])])
+def test_scatter_interactive(embedding, names, data, tmp_path):
+    cl = Clusttext(method='tfidf', embedding=embedding)
+    cl.fit_transform(data[0])
+    d3 = cl.scatter(filepath=str(tmp_path / 'scatter.html'), showfig=False)
+    assert [name for name in d3.config['label_radio'] if name] == names
+
+    rows, _ = _get_rows(tmp_path / 'scatter.html')
+    xycoords = np.array([row[:2] + row[7:13] for row in rows], dtype=float)[:, :2 * len(names)]
+    # The coordinates are different, but use the same axes
+    assert np.allclose(xycoords.min(axis=0), 0) and np.allclose(xycoords.max(axis=0), 1)
+    assert not np.allclose(xycoords[:, :2], xycoords[:, 2:4])
+
+
+def test_scatter_properties(model, data, tmp_path):
+    model.results['text'][0] = '</script><script>alert("x")</script> <img src=x>'
+    model.results['categories_llm'] = np.array(data[1], dtype=object)
+    model.scatter('interactive', filepath=str(tmp_path / 'scatter.html'), showfig=False)
+    rows, html = _get_rows(tmp_path / 'scatter.html')
+    assert '<script>alert("x")' not in html and '<img src=x>' not in html
+    # Everything with one value per document, except for the pathnames because the input is text
+    assert set(rows[0][13]) == {'filenames', 'labels', 'categories', 'categories_llm', 'document', 'text', 'clean'}
+    for i, row in enumerate(rows):
+        for key in ('filenames', 'labels', 'categories', 'categories_llm', 'document'):
+            assert row[13][key] == model.results[key][i]
+    # The results are not changed
+    assert model.results['text'][0].startswith('</script>')
+
+
+def test_scatter_static(model, data, tmp_path):
+    fontsize = plt.rcParams['font.size']
+    fig, ax = model.scatter('static', filepath=str(tmp_path / 'scatter.png'), showfig=False)
+    assert (tmp_path / 'scatter.png').stat().st_size > 0
+    assert not plt.fignum_exists(fig.number)
+    assert ax.get_xlabel() == 't-SNE 1'
+    assert {text.get_text() for text in ax.texts} == set(model.results['categories'])
+    assert plt.rcParams['font.size'] == fontsize
+
+    ax = model.scatter('static', labels=np.array(data[1]), showfig=False)[1]
+    assert {text.get_text() for text in ax.texts} == set(data[1])
+    with pytest.raises(ValueError, match='interactive'):
+        model.scatter('unknown')
 
 
 def test_other_plots(model, data):
