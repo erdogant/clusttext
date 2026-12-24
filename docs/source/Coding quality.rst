@@ -19,29 +19,26 @@ The file structure of the generated package looks like:
 .. code-block:: bash
 
     path/to/clusttext/
-    ├── .editorconfig
-    ├── .gitignore
-    ├── .pre-commit-config.yml
-    ├── .prospector.yml
-    ├── CHANGELOG.rst
-    ├── docs
-    │   ├── conf.py
-    │   ├── index.rst
-    │   └── ...
-    ├── LICENSE
-    ├── MANIFEST.in
-    ├── NOTICE
     ├── clusttext
-    │   ├── __init__.py
-    │   ├── __version__.py
-    │   └── clusttext.py
+    │   ├── clusttext.py      # Class Clusttext with all functions for the user
+    │   ├── readers.py        # Read the text of the files, one function per file type
+    │   ├── preprocess.py     # Clean and split texts
+    │   ├── features.py       # Feature extraction and keywords
+    │   ├── plots.py          # Plots
+    │   ├── utils.py          # Files, example data and messages
+    │   ├── examples.py
+    │   └── tests
+    ├── docs
+    │   ├── make_figures.py   # Create the figures and tables of the documentation
+    │   ├── figs
+    │   └── source
+    ├── CHANGELOG.rst
+    ├── LICENSE
     ├── README.md
-    ├── requirements.txt
-    ├── setup.cfg
-    ├── setup.py
-    └── tests
-        ├── __init__.py
-        └── test_clusttext.py
+    ├── pyproject.toml
+    └── requirements.txt
+
+To support a new file type, write a function in ``readers.py`` that returns the text of a file, and add it to the dictionary ``READERS``.
 
 
 Style
@@ -56,7 +53,6 @@ Complexity
 ----------
 
 This library has been developed by using measures that help decreasing technical debt.
-Version 0.1.0 of the ``clusttext`` library scored, according the code analyzer: **VALUE**, for which values > 0 are good and 10 is a maximum score.
 Developing software with low(er) technical dept may take extra development time, but has many advantages:
 
 * Higher quality code
@@ -69,26 +65,18 @@ Unit tests
 ----------
 
 The use of unit tests is essential to garantee a consistent output of developed functions.
-The following tests are secured using :func:`tests.test_clusttext`:
+The tests create their own small documents, and check among others:
 
-* The input are checked.
-* The output values are checked and whether they are encoded properly.
-* The check of whether parameters are handled correctly.
+* The text is the same for all file types, and damaged files are skipped.
+* Each parameter of the pre-processing.
+* Documents about different topics end up in different clusters.
+* New documents get the correct category.
+* A saved model gives the same predictions.
 
+.. code-block:: console
 
-.. code-block:: bash
-
-    pytest tests\test_clusttext.py
-
-    ====================================== test session starts ======================================
-    platform win32 -- Python 3.6.10, pytest-5.4.0, py-1.8.1, pluggy-0.13.1
-    collected 3 items
-    
-    tests\test_clusttext.py ...                                                                [100%]
-    
-    ======================================= warnings summary ========================================
-    tests/test_clusttext.py::test_plot
-    
-    =========================== 3 passed, 1 warning in 1254.97s (0:20:54) ===========================    
+    pip install pytest
+    pytest
 
 
+.. include:: add_bottom.add

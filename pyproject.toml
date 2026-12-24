@@ -36,6 +36,7 @@ dependencies = [
     'scikit-learn',
     'scipy',
     'stop-words',
+    'threadpoolctl',
     'tqdm',
     'wordcloud',
 ]

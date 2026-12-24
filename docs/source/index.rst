@@ -1,37 +1,37 @@
 clusttext's documentation!
 ==========================
 
-|python| |pypi| |docs| |stars| |LOC| |downloads_month| |downloads_total| |license| |forks| |open issues| |project status| |medium| |colab| |DOI| |repo-size| |donate|
+|python| |pypi| |docs| |stars| |LOC| |downloads_month| |downloads_total| |license| |forks| |open issues| |project status| |repo-size| |donate|
 
 -----------------------------------
 
-.. |logo| image:: ../figs/logo.png
-   :width: 125px
-   :height: 125px
+.. |fig1| image:: ../figs/schematic_overview.png
 
-.. container:: logo-description
+.. table::
+   :align: center
 
-   .. image:: ../figs/logo.png
-      :width: 125px
-      :height: 125px
-      :align: left
-      :alt: clusttext logo
-
-   *clusttext* is a comprehensive Python library for ...
-
-
-   .. raw:: html
-
-      <div style="clear: both;"></div>
+   +----------+
+   | |fig1|   |
+   +----------+
 
 -----------------------------------
+
+The aim of ``clusttext`` is to detect natural groups or clusters of documents on their content. The logic is similar to that of `clustimage <https://erdogant.github.io/clustimage>`_, but for text instead of images.
 
 **Key Features:**
-    - **Multiple Detection Methods**: Topology (persistent homology)
-    - **1D and 2D Support**: Works with time series, signals, images, and spatial data
-    - **Advanced Preprocessing**: Denoising, scaling, interpolation, and image preprocessing
+    - **Cluster documents**: Read txt, md, pdf and docx files, and determine the optimal number of clusters.
+    - **Explore**: Interactive scatter plot that shows how documents are related, and word clouds per cluster.
+    - **Categories**: Label the clusters with keywords, known categories or your own names, without a large language model.
+    - **Find and predict**: Find similar documents and predict the category of new documents.
+    - **Long documents**: Split documents into chapters or chunks, so that a document can have multiple categories.
 
-The library includes comprehensive preprocessing capabilities (denoising, normalizing, resizing) and advanced visualization tools (3D mesh plots, persistence diagrams, preprocessing pipelines) to help users understand and analyze their data effectively.
+.. code:: python
+
+    from clusttext import Clusttext
+
+    cl = Clusttext()
+    cl.fit_transform('c://temp//documents')
+    cl.scatter()
 
 -----------------------------------
 
@@ -51,10 +51,6 @@ Support
     </div>
 
 -----------------------------------
-
-.. tip::
-	`Medium Blog: A Step-by-Step Guide To Accurately Detect Peaks and Valleys. <https://erdogant.medium.com>`_
-
 
 Installation
 -------------
@@ -85,9 +81,22 @@ Content
 
 .. toctree::
   :maxdepth: 1
-  :caption: Methods
+  :caption: Core functionalities
 
+  core_functions
+  Preprocessing
+  Feature Extraction
+  Cluster Evaluation
+  Categories
+  Find
   Save and Load
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Performance
+
+  Performance
 
 
 .. toctree::
@@ -160,21 +169,9 @@ Indices and tables
     :alt: Project Status
     :target: http://www.repostatus.org/#active
 
-.. |medium| image:: https://img.shields.io/badge/Medium-Blog-green.svg
-    :alt: Medium Blog
-    :target: https://erdogant.github.io/clusttext/pages/html/Documentation.html#medium-blog
-
 .. |donate| image:: https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors
     :alt: donate
     :target: https://erdogant.github.io/clusttext/pages/html/Documentation.html#
-
-.. |colab| image:: https://colab.research.google.com/assets/colab-badge.svg
-    :alt: Colab example
-    :target: https://erdogant.github.io/clusttext/pages/html/Documentation.html#colab-notebook
-
-.. |DOI| image:: https://zenodo.org/badge/246504758.svg
-    :alt: Cite
-    :target: https://zenodo.org/badge/latestdoi/246504758
 
 .. |repo-size| image:: https://img.shields.io/github/repo-size/erdogant/clusttext
     :alt: repo-size

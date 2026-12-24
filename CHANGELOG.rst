@@ -16,4 +16,5 @@ Added
 * Categories from keywords, known categories or own names
 * Interactive scatter plot, word clouds, find and predict
 * Split long documents into chapters or chunks
+* Documentation pages, and the script ``docs/make_figures.py`` to create the figures and result tables
 * Independent function ``preprocessing``

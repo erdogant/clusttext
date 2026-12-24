@@ -1,0 +1,7 @@
+Settings,Number of clusters,Agreement
+default,5,0.75
+cluster_space='low',5,0.79
+evaluate='derivative',4,0.55
+evaluate='dbindex',24,0.29
+cluster='kmeans',6,0.77
+"cluster='dbscan', cluster_space='low'",4,0.67

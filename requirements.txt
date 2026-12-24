@@ -15,5 +15,6 @@ python-docx>=1.2.0
 scikit-learn
 scipy
 stop-words
+threadpoolctl
 tqdm
 wordcloud

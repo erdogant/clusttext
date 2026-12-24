@@ -1,41 +1,51 @@
+Saving
+##########
 
-Save and Load
-''''''''''''''
-
-Saving and loading models is desired as the learning proces of a model for ``clusttext`` can take up to hours.
-In order to accomplish this, we created two functions: function :func:`clusttext.save` and function :func:`clusttext.load`
+Saving and loading models can be used to restore previous results.
+In order to accomplish this, we created two functions: function :func:`clusttext.clusttext.Clusttext.save` and function :func:`clusttext.clusttext.Clusttext.load`.
 Below we illustrate how to save and load models.
 
-
-Saving
-----------------
-
-Saving a learned model can be done using the function :func:`clusttext.save`:
+Saving the model with the results:
 
 .. code:: python
 
-    import clusttext
+    from clusttext import Clusttext
+
+    # Initialize
+    cl = Clusttext()
 
     # Load example data
-    X,y_true = clusttext.load_example()
+    X, y = cl.import_example()
 
-    # Learn model
-    model = clusttext.fit_transform(X, y_true, pos_label='bad')
+    # Pre-processing, feature extraction and cluster evaluation
+    results = cl.fit_transform(X)
 
-    Save model
-    status = clusttext.save(model, 'learned_model_v1')
+    # Save model
+    cl.save('clusttext_model.pkl', overwrite=True)
 
+The pre-trained model of *model2vec* or *bert* is not stored in the file. It is loaded again from its name when it is needed.
 
 
 Loading
-----------------------
+##########
 
-Loading a learned model can be done using the function :func:`clusttext.load`:
+Loading a model can be done as following:
 
 .. code:: python
 
-    import clusttext
+    from clusttext import Clusttext
+
+    # Initialize
+    cl = Clusttext()
 
     # Load model
-    model = clusttext.load(model, 'learned_model_v1')
+    cl.load('clusttext_model.pkl')
 
+    # Use the model
+    cl.predict('The rocket was launched to the moon')
+
+.. warning::
+    The model is stored as a pickle file. Only load files that you trust.
+
+
+.. include:: add_bottom.add
