@@ -30,7 +30,7 @@ New documents can be compared with the clustered documents to find similar ones 
 |--------|-------------|-------------|
 | **Cluster** | `fit_transform()` | Cluster a directory with `.txt`, `.md`, `.pdf` and `.docx` files, or a list of texts. |
 | **Explore** | `scatter()` | Interactive scatter plot with [d3blocks](https://github.com/d3blocks/d3blocks) that shows how documents are related. |
-| **Categories** | `set_categories()` | Label the clusters with keywords, known categories or your own names. No large language model is needed. |
+| **Categories** | `set_categories()` | Label the clusters with keywords, known categories, your own names, or optionally with a large language model (LLM). |
 | **Describe** | `keywords()`, `plot_wordcloud()`, `unique()` | The most descriptive words and the most typical document per cluster. |
 | **Find** | `find()`, `plot_find()` | Find the documents that are most similar to a new document or text. |
 | **Predict** | `predict()` | Predict the category of new documents. |
@@ -134,12 +134,41 @@ cl.set_categories(['space', 'hockey', 'medicine', 'cars', 'religion'])
 # The best match with 17 general topics
 cl.set_categories('topics')
 
+# Let a large language model (LLM) think of a name. See the section below.
+cl.set_categories('llm')
+
 # Your own name for a cluster label
 cl.set_categories({0: 'my category'})
 
 # Look at the words of each cluster
 cl.keywords()
 cl.plot_wordcloud()
+```
+
+##### Label the clusters with an LLM
+
+The LLM reads the keywords and the most typical documents of each cluster. All services with an OpenAI-compatible API can be used.
+
+```python
+import os
+from clusttext import LLM
+
+# Default: LM Studio on your own computer (http://localhost:1234/v1/chat/completions)
+cl.set_categories('llm')
+
+# Look up the available models. This example is for Ollama.
+endpoint = 'http://localhost:11434/v1/chat/completions'
+LLM(endpoint=endpoint).get_available_models()
+cl.set_categories('llm', endpoint=endpoint, model='llama3.2')
+
+# Cloud service with an API key. The model is the name of a model at the service.
+cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password=os.environ['OPENAI_API_KEY'])
+
+# Service with a username and password
+cl.set_categories('llm', endpoint='https://my-server.com/v1/chat/completions', model='...', username='...', password='...')
+
+# Service with another type of login
+cl.set_categories('llm', endpoint='https://my-server.com/v1/chat/completions', model='...', headers={'api-key': '...'})
 ```
 
 ##### Find similar documents and predict the category
@@ -202,7 +231,7 @@ cl.move_to_dir('c://temp//sorted')
 ##### Good to know
 
 * Scanned PDF files contain images and no text. These files are skipped with a warning.
-* Documents are processed on your own computer and are not uploaded.
+* Documents are processed on your own computer and are not uploaded. The exception is `set_categories('llm')`, which sends parts of the documents to the endpoint that you choose. By default, this is your own computer.
 
 <hr>
 

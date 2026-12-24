@@ -1,6 +1,7 @@
 import logging
 
 from clusttext.clusttext import Clusttext
+from clusttext.llm import LLM
 from clusttext.preprocess import preprocessing
 from clusttext.utils import import_example, listdir, set_logger
 

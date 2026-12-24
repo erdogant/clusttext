@@ -14,6 +14,7 @@ Added
 * Cluster txt, md, pdf and docx files with the class ``Clusttext``
 * Feature methods bow, tfidf, model2vec and bert
 * Categories from keywords, known categories or own names
+* Categories from a large language model with ``set_categories('llm')``, on your own computer or in the cloud
 * Interactive scatter plot, word clouds, find and predict
 * Split long documents into chapters or chunks
 * Documentation pages, and the script ``docs/make_figures.py`` to create the figures and result tables
