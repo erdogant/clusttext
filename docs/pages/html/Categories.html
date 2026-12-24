@@ -86,6 +86,7 @@
 <li class="toctree-l1"><a class="reference internal" href="#word-clouds">Word clouds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#known-categories">Known categories</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#general-topics">General topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#own-names">Own names</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
@@ -146,7 +147,7 @@
            <div itemprop="articleBody">
              
   <p>A cluster label is only a number. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.set_categories" title="clusttext.clusttext.Clusttext.set_categories"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.set_categories()</span></code></a> gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed.</p>
+This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
@@ -226,6 +227,52 @@ You do not need example documents.</p>
 <span class="c1">#  3: 'arts, culture, entertainment and media',</span>
 <span class="c1">#  4: 'sport'}</span>
 </pre></div>
+</div>
+</section>
+<section id="large-language-model">
+<h1>Large language model<a class="headerlink" href="#large-language-model" title="Link to this heading"></a></h1>
+<p>A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
+By default, a connection is made with <a class="reference external" href="https://lmstudio.ai">LM Studio</a> on your own computer. The model that is loaded is used automatically.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">)</span>
+
+<span class="c1"># Example of the names by a small model (Qwen2.5-1.5B-Instruct)</span>
+<span class="c1"># {0: 'Electronic industry',</span>
+<span class="c1">#  1: 'Party Politics',</span>
+<span class="c1">#  2: 'growth economics',</span>
+<span class="c1">#  3: 'Film Awards',</span>
+<span class="c1">#  4: 'sports'}</span>
+
+<span class="c1"># Read more documents per cluster, and a larger part of each document</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">n_docs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_chars</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. First look up the available models:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+
+<span class="n">endpoint</span> <span class="o">=</span> <span class="s1">'http://localhost:11434/v1/chat/completions'</span>
+<span class="n">LLM</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">get_available_models</span><span class="p">()</span>
+
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'llama3.2'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a cloud service, the name of the model is required, and usually a login. The login is not stored when you save the model.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># API key</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'https://api.openai.com/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'...'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'OPENAI_API_KEY'</span><span class="p">])</span>
+
+<span class="c1"># Username and password</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'https://my-server.com/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'...'</span><span class="p">,</span> <span class="n">username</span><span class="o">=</span><span class="s1">'...'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'...'</span><span class="p">)</span>
+
+<span class="c1"># Another type of login, such as the api-key of Azure</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'https://my-name.openai.azure.com/openai/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'...'</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s1">'api-key'</span><span class="p">:</span> <span class="s1">'...'</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>Additional settings of the model are set with <code class="docutils literal notranslate"><span class="pre">params</span></code>, such as <code class="docutils literal notranslate"><span class="pre">params={'temperature':</span> <span class="pre">0}</span></code>. Which settings are allowed depends on the model.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Parts of your documents are sent to the endpoint. Use a model on your own computer if the documents are confidential.
+The names can differ between runs.</p>
 </div>
 </section>
 <section id="own-names">

@@ -1,5 +1,5 @@
 A cluster label is only a number. The function :func:`clusttext.clusttext.Clusttext.set_categories` gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed.
+This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used.
 
 .. code:: python
 
@@ -96,6 +96,59 @@ If you do not know which categories to expect, use the built-in list of 17 gener
     #  2: 'economy, business and finance',
     #  3: 'arts, culture, entertainment and media',
     #  4: 'sport'}
+
+
+Large language model
+####################
+
+A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
+By default, a connection is made with `LM Studio <https://lmstudio.ai>`_ on your own computer. The model that is loaded is used automatically.
+
+.. code:: python
+
+    cl.set_categories('llm')
+
+    # Example of the names by a small model (Qwen2.5-1.5B-Instruct)
+    # {0: 'Electronic industry',
+    #  1: 'Party Politics',
+    #  2: 'growth economics',
+    #  3: 'Film Awards',
+    #  4: 'sports'}
+
+    # Read more documents per cluster, and a larger part of each document
+    cl.set_categories('llm', n_docs=5, n_chars=2000)
+
+All services with an OpenAI-compatible API can be used, such as Ollama, llama.cpp, vLLM and most cloud services. First look up the available models:
+
+.. code:: python
+
+    from clusttext import LLM
+
+    endpoint = 'http://localhost:11434/v1/chat/completions'
+    LLM(endpoint=endpoint).get_available_models()
+
+    cl.set_categories('llm', endpoint=endpoint, model='llama3.2')
+
+For a cloud service, the name of the model is required, and usually a login. The login is not stored when you save the model.
+
+.. code:: python
+
+    import os
+
+    # API key
+    cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password=os.environ['OPENAI_API_KEY'])
+
+    # Username and password
+    cl.set_categories('llm', endpoint='https://my-server.com/v1/chat/completions', model='...', username='...', password='...')
+
+    # Another type of login, such as the api-key of Azure
+    cl.set_categories('llm', endpoint='https://my-name.openai.azure.com/openai/v1/chat/completions', model='...', headers={'api-key': '...'})
+
+Additional settings of the model are set with ``params``, such as ``params={'temperature': 0}``. Which settings are allowed depends on the model.
+
+.. note::
+    Parts of your documents are sent to the endpoint. Use a model on your own computer if the documents are confidential.
+    The names can differ between runs.
 
 
 Own names

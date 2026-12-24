@@ -85,6 +85,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#word-clouds">Word clouds</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#known-categories">Known categories</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#general-topics">General topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
@@ -745,17 +746,32 @@ the category and the first part of the text.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="clusttext.clusttext.Clusttext.set_categories">
-<span class="sig-name descname"><span class="pre">set_categories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">categories</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keywords'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clusttext.clusttext.Clusttext.set_categories" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_categories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">categories</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keywords'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_docs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_chars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clusttext.clusttext.Clusttext.set_categories" title="Link to this definition"></a></dt>
 <dd><p>Give each cluster a name.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>categories</strong> (<em>str</em><em>, </em><em>list</em><em> or </em><em>dict</em><em>, </em><em>(</em><em>default: 'keywords'</em><em>)</em>) – <ul class="simple">
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>categories</strong> (<em>str</em><em>, </em><em>list</em><em> or </em><em>dict</em><em>, </em><em>(</em><em>default: 'keywords'</em><em>)</em>) – <ul>
 <li><p>‘keywords’: The three words that describe the cluster best.</p></li>
 <li><p>’topics’: The best match with 17 general topics, such as ‘sport’ and ‘health’.</p></li>
+<li><p>’llm’: A large language model (LLM) thinks of a name, based on the keywords and the most typical documents.</p></li>
 <li><p>[‘invoice’, ‘contract’, …]: The best match with these known categories. A few words work better than one word. Clusters with the same best match are combined into one category.</p></li>
 <li><p>{0: ‘invoice’, 1: ‘contract’, …}: Your own name per cluster label. Other clusters keep their name.</p></li>
 </ul>
-</p>
+</p></li>
+<li><p><strong>n_docs</strong> (<em>int</em><em>, </em><em>(</em><em>default: 3</em><em>)</em>) – Only for ‘llm’: number of typical documents per cluster that the model reads.</p></li>
+<li><p><strong>n_chars</strong> (<em>int</em><em>, </em><em>(</em><em>default: 1000</em><em>)</em>) – Only for ‘llm’: number of characters that the model reads per document.</p></li>
+<li><p><strong>**kwargs</strong> – <dl class="simple">
+<dt>Only for ‘llm’: the connection, see clusttext.LLM(). The most important parameters are:</dt><dd><ul>
+<li><p>endpoint: Address of the API. (default: ‘<a class="reference external" href="http://localhost:1234/v1/chat/completions">http://localhost:1234/v1/chat/completions</a>’)</p></li>
+<li><p>model: Name of the model. None uses an available model on your own computer.</p></li>
+<li><p>username, password: Login. Use only the password for an API key.</p></li>
+<li><p>timeout: Maximum number of seconds to wait for an answer. (default: 600)</p></li>
+</ul>
+</dd>
+</dl>
+</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Name of the category for each cluster label.</p>
@@ -768,6 +784,19 @@ the category and the first part of the text.</p>
 <p>The best match is the category for which the meaning is closest to the average document in the cluster.
 This uses the small embedding model and no large language model. There is always a best match, even if none of
 the categories fit.</p>
+<p>With ‘llm’, parts of the documents are sent to the endpoint. By default, this is your own computer. The login is
+not stored in the model.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># LM Studio on your own computer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Ollama</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:11434/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'llama3.2'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Cloud service with an API key</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'llm'</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="s1">'https://api.openai.com/v1/chat/completions'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'...'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'...'</span><span class="p">)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
