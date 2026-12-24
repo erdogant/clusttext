@@ -14,7 +14,7 @@
 <div>
 <a href="https://erdogant.github.io/clusttext/">
   <img src="https://raw.githubusercontent.com/erdogant/clusttext/master/docs/figs/logo.png"
-       width="75"
+       width="80"
        align="left" />
 </a>
 clusttext is a Python package to cluster documents on their content.
