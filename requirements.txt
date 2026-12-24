@@ -1,0 +1,7 @@
+#conda create -n env_clusttext python=3.12
+#conda activate env_clusttext
+
+tqdm
+matplotlib
+requests
+datazets

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clusttext"
+dynamic = ["version"]
+authors = [{ name = "Erdogan Taskesen", email = "erdogant@gmail.com" },]
+description = "clusttext is a Python library for ..."
+readme = "README.md"
+requires-python = ">=3"
+license = "MIT"
+keywords = ["Python", "clusttext", "Machine Learning", "AI", ""]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Unix",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    'numpy',
+    'matplotlib',
+    'tqdm',
+    'datazets',
+]
+
+[project.scripts]
+clusttext = "clusttext.skills_install:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+clusttext = ["skills/**/*"]
+
+# Add the entire directory with subdirs into the package
+[tool.setuptools.packages.find]
+include = ["clusttext*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "clusttext.__version__" }
+
+[project.urls]
+Homepage = "https://erdogant.github.io/clusttext"
+Download = "https://github.com/erdogant/clusttext/archive/{version}.tar.gz"
