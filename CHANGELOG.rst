@@ -11,3 +11,9 @@ Added
 """""
 
 * Empty Python project directory structure
+* Cluster txt, md, pdf and docx files with the class ``Clusttext``
+* Feature methods bow, tfidf, model2vec and bert
+* Categories from keywords, known categories or own names
+* Interactive scatter plot, word clouds, find and predict
+* Split long documents into chapters or chunks
+* Independent function ``preprocessing``

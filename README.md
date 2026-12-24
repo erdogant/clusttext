@@ -19,23 +19,24 @@
        width="250"
        align="left" />
 </a>
-clusttext is a Python package for probability density fitting of univariate distributions for random variables.
-The clusttext library can determine the best fit for over 90 theoretical distributions. The goodness-of-fit test is used to score for the best fit and after finding the best-fitted theoretical distribution, the loc, scale, and arg parameters are returned.
-It can be used for parametric, non-parametric, and discrete distributions. ⭐️Star it if you like it⭐️
+clusttext is a Python package to cluster documents on their content.
+It reads text, markdown, PDF and Word files, determines the optimal number of clusters, and labels each cluster with a category.
+New documents can be compared with the clustered documents to find similar ones and to predict the category. The logic is similar to that of <a href="https://github.com/erdogant/clustimage">clustimage</a>. ⭐️Star it if you like it⭐️
 </div>
 
 ---
 
 ### Key Features
 
-| Feature | Description |
-|--------|-------------|
-| [**Parametric Fitting**](https://erdogant.github.io/clusttext/pages/html/Parametric.html) | Fit distributions on empirical data X. |
-| [**Non-Parametric Fitting**](https://erdogant.github.io/clusttext/pages/html/Quantile.html) | Fit distributions on empirical data X using non-parametric approaches (quantile, percentiles). |
-| [**Discrete Fitting**](https://erdogant.github.io/clusttext/pages/html/Discrete.html) | Fit distributions on empirical data X using binomial distribution. |
-| [**Predict**](https://erdogant.github.io/clusttext/pages/html/Functions.html#module-clusttext.clusttext.clusttext.predict) | Compute probabilities for response variables y. |
-| [**Synthetic Data**](https://erdogant.github.io/clusttext/pages/html/Generate.html) |  Generate synthetic data. |
-| [**Plots**](https://erdogant.github.io/clusttext/pages/html/Plots.html) | Varoius plotting functionalities. |
+| Feature | Function | Description |
+|--------|-------------|-------------|
+| **Cluster** | `fit_transform()` | Cluster a directory with `.txt`, `.md`, `.pdf` and `.docx` files, or a list of texts. |
+| **Explore** | `scatter()` | Interactive scatter plot with [d3blocks](https://github.com/d3blocks/d3blocks) that shows how documents are related. |
+| **Categories** | `set_categories()` | Label the clusters with keywords, known categories or your own names. No large language model is needed. |
+| **Describe** | `keywords()`, `plot_wordcloud()`, `unique()` | The most descriptive words and the most typical document per cluster. |
+| **Find** | `find()`, `plot_find()` | Find the documents that are most similar to a new document or text. |
+| **Predict** | `predict()` | Predict the category of new documents. |
+| **Organize** | `move_to_dir()` | Copy or move files into one directory per category. |
 
 ---
 
@@ -49,14 +50,20 @@ It can be used for parametric, non-parametric, and discrete distributions. ⭐�
 
 ### Background
 
-* For the parametric approach, The clusttext library can determine the best fit across 89 theoretical distributions.
-  To score the fit, one of the scoring statistics for the good-of-fitness test can be used used, such as RSS/SSE, Wasserstein,
-  Kolmogorov-Smirnov (KS), or Energy. After finding the best-fitted theoretical distribution, the loc, scale,
-  and arg parameters are returned, such as mean and standard deviation for normal distribution.
+The documents are processed in these steps:
 
-* For the non-parametric approach, the clusttext library contains two methods, the quantile and percentile method.
-  Both methods assume that the data does not follow a specific probability distribution. In the case of the quantile method,
-  the quantiles of the data are modeled whereas for the percentile method, the percentiles are modeled.
+1. **Import:** the text is read from the files. Long documents can be split into chapters or chunks.
+2. **Pre-processing:** noise such as web addresses is removed.
+3. **Features:** each text is converted into numbers with one of the methods below.
+4. **Embedding:** t-SNE maps the features to x,y coordinates for the scatter plot.
+5. **Clusters:** [clusteval](https://github.com/erdogant/clusteval) determines the optimal number of clusters.
+
+| Method | Description | Download at first use (English) |
+|--------|-------------|----------|
+| `bow` | Bag of words: how often each word occurs. | None |
+| `tfidf` | Bag of words in which common words count less. | None |
+| `model2vec` (default) | Small and fast model that captures the meaning of words. | 30 MB |
+| `bert` | Model that also uses the context of words. Slower. Requires `pip install clusttext[bert]` | 90 MB |
 
 ---
 
@@ -78,7 +85,7 @@ import clusttext
 print(clusttext.__version__)
 
 # Import library
-from clusttext import clusttext
+from clusttext import Clusttext
 ```
 
 ##### Skills Installation
@@ -99,57 +106,110 @@ clusttext install skill --harness claude              # unchanged original behav
 
 ### Examples
 
-##### [Example: Quick start to find best fit for your input data](https://erdogant.github.io/clusttext/pages/html/Examples.html#)
+##### Cluster documents
 
 ```python
+from clusttext import Clusttext
 
-# [clusttext] >INFO> fit
-# [clusttext] >INFO> transform
-# [clusttext] >INFO> [norm      ] [0.00 sec] [RSS: 0.00108326] [loc=-0.048 scale=1.997]
-# [clusttext] >INFO> [expon     ] [0.00 sec] [RSS: 0.404237] [loc=-6.897 scale=6.849]
-# [clusttext] >INFO> [pareto    ] [0.00 sec] [RSS: 0.404237] [loc=-536870918.897 scale=536870912.000]
-# [clusttext] >INFO> [dweibull  ] [0.06 sec] [RSS: 0.0115552] [loc=-0.031 scale=1.722]
-# [clusttext] >INFO> [t         ] [0.59 sec] [RSS: 0.00108349] [loc=-0.048 scale=1.997]
-# [clusttext] >INFO> [genextreme] [0.17 sec] [RSS: 0.00300806] [loc=-0.806 scale=1.979]
-# [clusttext] >INFO> [gamma     ] [0.05 sec] [RSS: 0.00108459] [loc=-1862.903 scale=0.002]
-# [clusttext] >INFO> [lognorm   ] [0.32 sec] [RSS: 0.00121597] [loc=-110.597 scale=110.530]
-# [clusttext] >INFO> [beta      ] [0.10 sec] [RSS: 0.00105629] [loc=-16.364 scale=32.869]
-# [clusttext] >INFO> [uniform   ] [0.00 sec] [RSS: 0.287339] [loc=-6.897 scale=14.437]
-# [clusttext] >INFO> [loggamma  ] [0.12 sec] [RSS: 0.00109042] [loc=-370.746 scale=55.722]
-# [clusttext] >INFO> Compute confidence intervals [parametric]
-# [clusttext] >INFO> Compute significance for 9 samples.
-# [clusttext] >INFO> Multiple test correction method applied: [fdr_bh].
-# [clusttext] >INFO> Create PDF plot for the parametric method.
-# [clusttext] >INFO> Mark 5 significant regions
-# [clusttext] >INFO> Estimated distribution: beta [loc:-16.364265, scale:32.868811]
+cl = Clusttext()
+
+# Path to a directory with documents
+results = cl.fit_transform('c://temp//documents')
+
+# Or use the example data set, which is a list of texts
+X, y = cl.import_example()
+results = cl.fit_transform(X)
+
+# Interactive scatter plot. Hover over a dot to see the document.
+cl.scatter()
 ```
 
-<p align="left">
-  <a href="https://erdogant.github.io/clusttext/pages/html/Examples.html#make-predictions">
-  <img src="https://github.com/erdogant/clusttext/blob/master/docs/figs/example_figP4c.png" width="450" />
-  </a>
-</p>
+##### Label the clusters with categories
 
+```python
+# Default: the three words that describe the cluster best
+cl.set_categories('keywords')
 
-#
+# The best match with your list of known categories
+cl.set_categories(['space', 'hockey', 'medicine', 'cars', 'religion'])
 
-##### [Example: Plot summary of the tested distributions](https://erdogant.github.io/clusttext/pages/html/Examples.html#plot-rss)
+# The best match with 17 general topics
+cl.set_categories('topics')
 
-After we have a fitted model, we can make some predictions using the theoretical distributions.
-After making some predictions, we can plot again but now the predictions are automatically included.
+# Your own name for a cluster label
+cl.set_categories({0: 'my category'})
 
-<p align="left">
-  <a href="https://erdogant.github.io/clusttext/pages/html/Examples.html#plot-rss">
-  <img src="https://github.com/erdogant/clusttext/blob/master/docs/figs/fig1_summary.png" width="450" />
-  </a>
-</p>
+# Look at the words of each cluster
+cl.keywords()
+cl.plot_wordcloud()
+```
 
-#
+##### Find similar documents and predict the category
+
+```python
+# The input is a file, directory or text
+cl.find('The rocket was launched to the moon', k=5)
+cl.plot_find()
+
+cl.predict('c://temp//new_document.pdf')
+```
+
+##### Long documents
+
+```python
+# Each chapter becomes a separate dot in the scatter plot
+cl = Clusttext(split='chapter')
+
+# Or split into chunks of whole sentences with a maximum of 300 words
+cl = Clusttext(split='chunk', chunk_size=300)
+
+# Share of each category per document
+results = cl.fit_transform('c://temp//documents')
+cl.documents()
+```
+
+##### Pre-processing
+
+```python
+from clusttext import Clusttext, preprocessing
+
+# As a separate function
+preprocessing('Visit https://erdogant.github.io for 10 examples!', remove_numbers=True, remove_punctuation=True)
+# 'Visit for examples'
+
+# Or as part of the model
+cl = Clusttext(params_preprocessing={'remove_numbers': True, 'min_word_length': 3})
+```
+
+##### Other languages and models
+
+```python
+# Dutch stopwords and a multilingual model (512 MB download at first use)
+cl = Clusttext(language='dutch')
+
+# Any other sentence-transformers model on https://huggingface.co
+cl = Clusttext(method='bert', model='sentence-transformers/all-mpnet-base-v2')
+```
+
+##### Save, load and organize
+
+```python
+cl.save('c://temp//model.pkl')
+cl.load('c://temp//model.pkl')
+
+# Copy the files into one directory per category
+cl.move_to_dir('c://temp//sorted')
+```
+
+##### Good to know
+
+* Scanned PDF files contain images and no text. These files are skipped with a warning.
+* Documents are processed on your own computer and are not uploaded.
 
 <hr>
 
 ### Contributors
-Setting up and maintaining bnlearn has been possible thanks to users and contributors. Thanks to:
+Setting up and maintaining clusttext has been possible thanks to users and contributors. Thanks to:
 
 <p align="left">
   <a href="https://github.com/erdogant/clusttext/graphs/contributors">

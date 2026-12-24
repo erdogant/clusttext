@@ -6,11 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "clusttext"
 dynamic = ["version"]
 authors = [{ name = "Erdogan Taskesen", email = "erdogant@gmail.com" },]
-description = "clusttext is a Python library for ..."
+description = "Python package clusttext is for clustering of documents on their content."
 readme = "README.md"
-requires-python = ">=3"
+requires-python = ">=3.10"
 license = "MIT"
-keywords = ["Python", "clusttext", "Machine Learning", "AI", ""]
+keywords = ["clustering", "text", "documents", "unsupervised learning"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Intended Audience :: Education",
@@ -22,11 +22,26 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    'numpy',
+    'clusteval>=2.2.7',
+    'colourmap>=1.1.16',
+    'd3blocks>=2.4.2',
+    'datazets>=1.1.0',
     'matplotlib',
+    'model2vec>=0.13.0',
+    'numpy',
+    'pandas',
+    'pypdf',
+    'pypickle>=2.0.0',
+    'python-docx>=1.2.0',
+    'scikit-learn',
+    'scipy',
+    'stop-words',
     'tqdm',
-    'datazets',
+    'wordcloud',
 ]
+
+[project.optional-dependencies]
+bert = ['sentence-transformers']
 
 [project.scripts]
 clusttext = "clusttext.skills_install:main"

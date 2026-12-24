@@ -1,7 +1,19 @@
 #conda create -n env_clusttext python=3.12
 #conda activate env_clusttext
 
-tqdm
+clusteval>=2.2.7
+colourmap>=1.1.16
+d3blocks>=2.4.2
+datazets>=1.1.0
 matplotlib
-requests
-datazets
+model2vec>=0.13.0
+numpy
+pandas
+pypdf
+pypickle>=2.0.0
+python-docx>=1.2.0
+scikit-learn
+scipy
+stop-words
+tqdm
+wordcloud

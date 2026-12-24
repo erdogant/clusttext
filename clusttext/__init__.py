@@ -1,13 +1,8 @@
 import logging
 
-# from datazets import get as import_example
-
-from clusttext.clusttext import clusttext
-
-# from clusttext.clusttext import (
-    # import_example,
-    # )
-
+from clusttext.clusttext import Clusttext
+from clusttext.preprocess import preprocessing
+from clusttext.utils import import_example, listdir, set_logger
 
 __author__ = 'Erdogan Taskesen'
 __email__ = 'erdogant@gmail.com'
@@ -31,13 +26,16 @@ __doc__ = """
 clusttext
 =====================================================================
 
-clusttext is for...
+clusttext clusters documents (txt, md, pdf and docx) on their content, and finds and categorizes similar documents.
 
 Example
 -------
->>> from clusttext import clusttext
->>> model = clusttext()
->>> clusttext.plot()
+>>> from clusttext import Clusttext
+>>> cl = Clusttext()
+>>> X, y = cl.import_example()
+>>> results = cl.fit_transform(X)
+>>> cl.scatter()
+>>> cl.predict('The rocket was launched to the moon')
 
 References
 ----------
