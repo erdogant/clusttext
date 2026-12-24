@@ -41,7 +41,8 @@ Scatter plot
 ********************************
 
 Each dot is an article and the color is the category. Articles that are close to each other have a similar content.
-Hover over a dot to see the name, category and first part of the text.
+Hover over a dot to see the name, category and first part of the text. Click on a dot to see all its results, such as the cluster label, the categories and the categories of the LLM.
+These results can also be used in the menus on the left, for example to color or filter the dots. The buttons at the top switch between the t-SNE and PCA coordinates. All coordinates are scaled between 0 and 1.
 
 .. code:: python
 
@@ -58,6 +59,46 @@ Hover over a dot to see the name, category and first part of the text.
    +----------+
    | |figE0|  |
    +----------+
+
+Use a static scatter plot for a report or paper. This is a matplotlib figure that is created with `scatterd <https://github.com/erdogant/scatterd>`_.
+
+.. code:: python
+
+    fig, ax = cl.scatter('static')
+
+    # Save the figure
+    cl.scatter('static', filepath='c://temp//scatter.png')
+
+    # All parameters of scatterd can be used
+    cl.scatter('static', density=True, legend=False)
+
+.. |figE2| image:: ../figs/scatter_static.png
+
+.. table:: Static scatter plot of 400 news articles.
+   :align: center
+
+   +----------+
+   | |figE2|  |
+   +----------+
+
+
+Name the clusters with an LLM
+********************************
+
+A large language model (LLM) can think of a name for each cluster. This example requires `LM Studio <https://lmstudio.ai>`_ on your own computer. Other services are described in the section :ref:`large_language_model`.
+
+.. code:: python
+
+    from clusttext import LLM
+
+    # Look up the available models
+    LLM(endpoint='http://localhost:1234/v1/').get_available_models()
+
+    cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='openai/gpt-oss-20b')
+
+    # The other categories do not change
+    print(cl.results['categories_llm'])
+    print(cl.results['categories'])
 
 
 Typical article per cluster

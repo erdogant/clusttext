@@ -5,6 +5,7 @@ cl = Clusttext()
 X, y = cl.import_example()
 results = cl.fit_transform(X)
 cl.scatter()
+cl.scatter('static')
 
 # %% Describe the clusters
 cl.keywords()
@@ -20,7 +21,7 @@ cl.scatter()
 # %% Find catagory labels based on LLM
 from clusttext import LLM
 
-# Ollama, with a lookup of the available models
+# LM Studio, with a lookup of the available models
 LLM(endpoint='http://localhost:1234/v1/').get_available_models()
 
 cl.set_categories('llm')
@@ -31,6 +32,9 @@ cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', m
 # Cloud service with an API key
 # cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password='...')
 
+# The names are stored in a new key, next to the original categories
+cl.results['categories_llm']
+cl.scatter()
 
 # %% Find similar documents and predict the category
 cl.find('The rocket was launched to the moon', k=5)
