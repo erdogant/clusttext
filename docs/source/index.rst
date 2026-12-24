@@ -81,14 +81,50 @@ Content
 
 .. toctree::
   :maxdepth: 1
-  :caption: Core functionalities
+  :caption: Overview
 
   core_functions
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Preprocessing
+
   Preprocessing
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Models
+
   Feature Extraction
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Scoring methods
+
   Cluster Evaluation
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Categories
+
   Categories
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Prediction
+
   Find
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Save and Load
+
   Save and Load
 
 

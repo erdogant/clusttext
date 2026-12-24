@@ -1,7 +1,7 @@
-This section describes the core functionalities of ``clusttext``. The names are the same as in ``clustimage`` where possible.
+This section describes the main functions of ``clusttext``. The names are the same as in ``clustimage`` where possible.
 
-Core functionalities
-''''''''''''''''''''''
+Main functions
+''''''''''''''
 
 .. list-table::
    :header-rows: 1
