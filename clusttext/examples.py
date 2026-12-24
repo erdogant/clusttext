@@ -26,7 +26,7 @@ LLM(endpoint='http://localhost:1234/v1/').get_available_models()
 cl.set_categories('llm')
 
 # LM Studio at http://localhost:1234/v1/chat/completions
-cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='mistralai/mistral-small-3.2')
+cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='openai/gpt-oss-20b')
 
 # Cloud service with an API key
 # cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password='...')
