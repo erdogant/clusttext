@@ -46,7 +46,7 @@ def scatter(xycoords, df, size=6, cmap='tab10', title='Clusttext', filepath='clu
 
 def scatter_static(xycoord, categories, name, size=100, cmap='tab10', title='Clusttext', filepath=None, showfig=True, **kwargs):
     """Create a static scatter plot with scatterd. See Clusttext.scatter() for the parameters."""
-    params = {'labels': categories, 'xlabel': f'{name} 1', 'ylabel': f'{name} 2', 'density': False, 'fontsize': 16, 'fontcolor': '#000000', 'figsize': (15, 10), 'verbose': 'warning'}
+    params = {'labels': categories, 'xlabel': f'{name} 1', 'ylabel': f'{name} 2', 'density': True, 'fontsize': 16, 'fontcolor': '#000000', 'figsize': (15, 10), 'verbose': 'warning'}
     # The font size is changed by scatterd for all figures that are created afterwards
     with plt.rc_context():
         fig, ax = scatterd(xycoord[:, 0], xycoord[:, 1], s=size, cmap=cmap, title=title, **{**params, **kwargs})

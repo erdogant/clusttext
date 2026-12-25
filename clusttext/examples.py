@@ -16,7 +16,7 @@ cl.dendrogram()
 # %% Set the categories
 cl.set_categories('topics')
 cl.set_categories(['space', 'hockey', 'medicine', 'cars', 'religion'])
-cl.scatter()
+cl.scatter(kind='static')
 
 # %% Find catagory labels based on LLM
 from clusttext import LLM
@@ -27,7 +27,7 @@ LLM(endpoint='http://localhost:1234/v1/').get_available_models()
 cl.set_categories('llm')
 
 # LM Studio at http://localhost:1234/v1/chat/completions
-cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='openai/gpt-oss-20b')
+# cl.set_categories('llm', endpoint='http://localhost:1234/v1/chat/completions', model='openai/gpt-oss-20b')
 
 # Cloud service with an API key
 # cl.set_categories('llm', endpoint='https://api.openai.com/v1/chat/completions', model='...', password='...')
