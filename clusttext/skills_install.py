@@ -20,7 +20,10 @@ KNOWN_HARNESSES = {
 
 def skill_path():
     """Return the path to the bundled clusttext Agent Skill."""
-    return Path(__file__).resolve().parent / "skills" / "clusttext"
+    package = Path(__file__).resolve().parent
+    bundled = package / "skills" / "clusttext"
+    # In the repository, the skills are next to the package and not inside it
+    return bundled if bundled.exists() else package.parent / "skills" / "clusttext"
 
 
 def _global_root() -> Path:
