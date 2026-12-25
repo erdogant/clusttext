@@ -50,15 +50,16 @@ bert = ['sentence-transformers']
 [project.scripts]
 clusttext = "clusttext.skills_install:main"
 
+# The directory "skills" is in the root of the repository, and is installed as clusttext/skills
 [tool.setuptools]
 include-package-data = true
+packages = ["clusttext", "clusttext.tests", "clusttext.skills"]
+
+[tool.setuptools.package-dir]
+"clusttext.skills" = "skills"
 
 [tool.setuptools.package-data]
-clusttext = ["skills/**/*"]
-
-# Add the entire directory with subdirs into the package
-[tool.setuptools.packages.find]
-include = ["clusttext*"]
+"clusttext.skills" = ["**/*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "clusttext.__version__" }

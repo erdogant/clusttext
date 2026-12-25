@@ -23,3 +23,4 @@ Added
 * Split long documents into chapters or chunks
 * Documentation pages, and the script ``docs/make_figures.py`` to create the figures and result tables
 * Independent function ``preprocessing``
+* Agent Skill with references and examples, which is installed with ``clusttext install skill``
