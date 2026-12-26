@@ -52,7 +52,7 @@ clusttext = "clusttext.skills_install:main"
 
 # The directory "skills" is in the root of the repository, and is installed as clusttext/skills
 [tool.setuptools]
-include-package-data = true
+include-package-data = false
 packages = ["clusttext", "clusttext.tests", "clusttext.skills"]
 
 [tool.setuptools.package-dir]
