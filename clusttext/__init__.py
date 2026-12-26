@@ -7,7 +7,7 @@ from clusttext.utils import import_example, listdir, set_logger
 
 __author__ = 'Erdogan Taskesen'
 __email__ = 'erdogant@gmail.com'
-__version__ = '0.2.0'
+__version__ = '0.2.1'
 
 # Setup package-level logger
 _logger = logging.getLogger('clusttext')
