@@ -1,6 +1,9 @@
 Performance
 ''''''''''''''''''''''
 
+There is no method that is best for all documents. The results depend among others on the length of the texts, the language, and how different the subjects are.
+This section compares the methods on a data set for which the true categories are known, and gives advice on which method to use.
+
 To compare the methods in ``clusttext``, 2225 news articles of the BBC are used in 5 categories. The articles are divided into 5 groups. In each group, 300 articles are clustered and the category is predicted for the other 145 articles.
 The true categories are only used to compute the scores. Default settings are used unless mentioned otherwise.
 
@@ -24,6 +27,8 @@ Comparison of methods
    | |figP0|  |
    +----------+
 
+
+The number of clusters shows whether a method detects the right level of detail, and the agreement shows whether the right articles are grouped together. Both are needed. With 24 clusters, each cluster can contain a single subject, but the agreement is low because each category is divided over many clusters.
 
 Which method to use?
 ####################

@@ -73,3 +73,26 @@ body {
   right: 0;
   border-top-left-radius: 6px;
 }
+
+/* Wrap the text in tables, so that long descriptions are not cut off */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+/* The theme only shows bullets and numbers below the first heading of a page */
+.rst-content div[itemprop="articleBody"] > blockquote ul,
+.rst-content div[itemprop="articleBody"] > blockquote ol {
+    margin-bottom: 24px;
+}
+.rst-content div[itemprop="articleBody"] > blockquote ul > li {
+    list-style: disc;
+    margin-left: 24px;
+}
+.rst-content div[itemprop="articleBody"] > blockquote ol > li {
+    list-style: decimal;
+    margin-left: 24px;
+}
+.rst-content div[itemprop="articleBody"] > blockquote li > p {
+    margin-bottom: 0;
+}
