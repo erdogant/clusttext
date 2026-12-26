@@ -7,6 +7,8 @@
   </picture>
 </a>
 
+**Cluster docs, pdfs, and all other kinds of text files, and bring them to life.**
+
 [![Python](https://img.shields.io/pypi/pyversions/clusttext)](https://img.shields.io/pypi/pyversions/clusttext)
 [![Pypi](https://img.shields.io/pypi/v/clusttext)](https://pypi.org/project/clusttext/)
 [![Docs](https://img.shields.io/badge/Sphinx-Docs-Green)](https://erdogant.github.io/clusttext/)
