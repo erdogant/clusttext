@@ -56,6 +56,10 @@ New documents can be compared with the clustered documents to find similar ones 
 
 ### Background
 
+<p align="center">
+  <a href="https://erdogant.github.io/clusttext/pages/html/Abstract.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/schematic_overview.png" alt="Schematic overview of clusttext" width="800" /></a>
+</p>
+
 The documents are processed in these steps:
 
 1. **Import:** the text is read from the files. Long documents can be split into chapters or chunks.
@@ -85,7 +89,7 @@ pip install clusttext
 pip install git+https://github.com/erdogant/clusttext
 ```
 
-##### Imort Library
+##### Import Library
 ```python
 import clusttext
 print(clusttext.__version__)
@@ -97,7 +101,7 @@ from clusttext import Clusttext
 ##### Skills Installation
 
 Developing with Agentic Skills with this library is possible.
-The skills are bundled inside the `clusttext` package. It is automatically available when you install Thompson from PyPI.
+The skills are bundled inside the `clusttext` package. It is automatically available when you install clusttext from PyPI.
 First install the library as depicted above. Then you can install the skill locally or globally for the harness you want:
 
 ```bash
@@ -124,25 +128,59 @@ cl = Clusttext()
 # Path to a directory with documents
 results = cl.fit_transform('c://temp//documents')
 
-# Or use the example data set, which is a list of texts
+# Or use a list of texts, such as the example data set
 X, y = cl.import_example()
 results = cl.fit_transform(X)
+```
+
+The figures below are created with 400 news articles in 5 categories:
+
+```python
+import pandas as pd
+from clusttext import Clusttext
+
+# Load 400 news articles
+url = 'https://huggingface.co/datasets/SetFit/bbc-news/resolve/main/test.jsonl'
+df = pd.read_json(url, lines=True)
+X = df['text'][:400].tolist()
+
+# Cluster the articles and name the clusters
+cl = Clusttext()
+results = cl.fit_transform(X)
+cl.set_categories(['sport', 'politics', 'business', 'tech', 'entertainment'])
 
 # Interactive scatter plot. Hover over a dot to see the document, and switch between t-SNE and PCA.
-cl.scatter()
+cl.scatter(dark_mode=False)
 
 # Static scatter plot (matplotlib)
 fig, ax = cl.scatter('static')
 ```
+
+<p align="center">
+  <a href="https://erdogant.github.io/clusttext/pages/html/Examples.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/scatter_model2vec.png" alt="Interactive scatter plot" width="48%" /></a>
+  <a href="https://erdogant.github.io/clusttext/pages/html/Examples.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/scatter_static.png" alt="Static scatter plot" width="48%" /></a>
+</p>
+
+##### Evaluate the number of clusters
+
+```python
+# Score for each number of clusters. The highest score is found for 5 clusters.
+cl.clusteval.plot()
+
+# Dendrogram with the cut-off line
+cl.dendrogram()
+```
+
+<p align="center">
+  <a href="https://erdogant.github.io/clusttext/pages/html/Cluster%20Evaluation.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/silhouette.png" alt="Silhouette score per number of clusters" width="48%" /></a>
+  <a href="https://erdogant.github.io/clusttext/pages/html/Cluster%20Evaluation.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/dendrogram.png" alt="Dendrogram" width="48%" /></a>
+</p>
 
 ##### Label the clusters with categories
 
 ```python
 # Default: the three words that describe the cluster best
 cl.set_categories('keywords')
-
-# The best match with your list of known categories
-cl.set_categories(['space', 'hockey', 'medicine', 'cars', 'religion'])
 
 # The best match with 17 general topics
 cl.set_categories('topics')
@@ -153,10 +191,17 @@ cl.set_categories('llm')
 # Your own name for a cluster label
 cl.set_categories({0: 'my category'})
 
+# The best match with your list of known categories
+cl.set_categories(['sport', 'politics', 'business', 'tech', 'entertainment'])
+
 # Look at the words of each cluster
 cl.keywords()
 cl.plot_wordcloud()
 ```
+
+<p align="center">
+  <a href="https://erdogant.github.io/clusttext/pages/html/Categories.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/wordcloud.png" alt="Word cloud per cluster" width="700" /></a>
+</p>
 
 ##### Label the clusters with an LLM
 
@@ -193,12 +238,21 @@ cl.set_categories('llm', endpoint='https://my-server.com/v1/chat/completions', m
 ##### Find similar documents and predict the category
 
 ```python
-# The input is a file, directory or text
-cl.find('The rocket was launched to the moon', k=5)
+# Find the 8 articles that are most similar to a new article about violent video games
+cl.find(df['text'][401], k=8, alpha=None)
 cl.plot_find()
 
+# Predict the category
+cl.predict(df['text'][401])
+
+# The input can also be a file, a directory, or a sentence to search for
+cl.find('The striker scored twice in the final', k=5)
 cl.predict('c://temp//new_document.pdf')
 ```
+
+<p align="center">
+  <a href="https://erdogant.github.io/clusttext/pages/html/Find.html"><img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/find.png" alt="Documents that are most similar to the input" width="700" /></a>
+</p>
 
 ##### Long documents
 
