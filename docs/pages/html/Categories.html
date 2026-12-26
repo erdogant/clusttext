@@ -9,7 +9,7 @@
   <title>Keywords &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -55,16 +55,22 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Core functionalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#merge-expand-clusters">Merge/ Expand clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#generic-functions">Generic functions</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
@@ -72,10 +78,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
@@ -93,31 +100,36 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -150,8 +162,45 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>A cluster label is only a number. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.set_categories" title="clusttext.clusttext.Clusttext.set_categories"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.set_categories()</span></code></a> gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used, see the section <a class="reference internal" href="#large-language-model"><span class="std std-ref">Large language model</span></a>.</p>
+  <p>Clustering results in cluster labels, but a label is only a number and does not tell what the documents have in common. For images, a quick look at the cluster is mostly enough. For texts, it would require reading the documents.
+The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.set_categories" title="clusttext.clusttext.Clusttext.set_categories"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.set_categories()</span></code></a> therefore gives each cluster a name. There are five manners to do this:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Name of the cluster</p></th>
+<th class="head"><p>Use it when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>‘keywords’</p></td>
+<td><p>The three words that describe the cluster best. This is the default.</p></td>
+<td><p>You want to explore the clusters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A list</p></td>
+<td><p>The best match with your list of known categories.</p></td>
+<td><p>You know which categories to expect.</p></td>
+</tr>
+<tr class="row-even"><td><p>‘topics’</p></td>
+<td><p>The best match with 17 general topics.</p></td>
+<td><p>You want broad subjects, without making a list.</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘llm’</p></td>
+<td><p>A name given by a large language model.</p></td>
+<td><p>You want a readable name, and have access to a model.</p></td>
+</tr>
+<tr class="row-even"><td><p>A dictionary</p></td>
+<td><p>Your own name per cluster label.</p></td>
+<td><p>You have inspected the clusters.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The first three use word statistics or the small embedding model. A large language model is not needed. The names do not change the clusters, and can be changed as often as you like.</p>
+<p>This section uses 400 news articles to show each of these.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
@@ -167,7 +216,7 @@ This is done with word statistics or with the small embedding model. A large lan
 <section id="keywords">
 <h1>Keywords<a class="headerlink" href="#keywords" title="Link to this heading"></a></h1>
 <p>By default, the category consists of the three words that describe the cluster best. The score of a word is the average TF-IDF in the cluster minus the average in all other clusters.
-A high score is thus for words that are used frequently inside the cluster but not outside the cluster.</p>
+A high score is thus for words that are used frequently inside the cluster but not outside the cluster. Words that are common in all documents get a low score, even if these are used often.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">(</span><span class="s1">'keywords'</span><span class="p">)</span>
 <span class="c1"># {0: 'mobile, technology, digital',</span>
 <span class="c1">#  1: 'labour, party, blair',</span>
@@ -185,7 +234,7 @@ A high score is thus for words that are used frequently inside the cluster but n
 </section>
 <section id="word-clouds">
 <h1>Word clouds<a class="headerlink" href="#word-clouds" title="Link to this heading"></a></h1>
-<p>The keywords can be shown as word clouds. The larger the word, the better it describes the cluster.</p>
+<p>Three words are sometimes not enough to understand a cluster. A word cloud shows up to 50 keywords per cluster. The larger the word, the better it describes the cluster.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">plot_wordcloud</span><span class="p">()</span>
 </pre></div>
@@ -201,7 +250,7 @@ A high score is thus for words that are used frequently inside the cluster but n
 <section id="known-categories">
 <h1>Known categories<a class="headerlink" href="#known-categories" title="Link to this heading"></a></h1>
 <p>If you know which categories to expect, provide these as a list. Each cluster gets the category that is closest in meaning, which is determined with the embedding model.
-You do not need example documents.</p>
+For each cluster, the average of its features is compared with the features of the category names. You do not need example documents.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
 <span class="c1"># {0: 'tech', 1: 'politics', 2: 'business', 3: 'entertainment', 4: 'sport'}</span>
 
@@ -218,7 +267,8 @@ You do not need example documents.</p>
 <p>All 5 clusters got the correct name, and 88% of the articles are in the correct category.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>There is always a closest category, even if none of the categories fit. Check the keywords if you are not sure.</p>
+<p>There is always a closest category, even if none of the categories fit. Check the keywords if you are not sure.
+Clusters with the same closest category are combined into one category. A few words, such as “sport and games”, often work better than one word.</p>
 </div>
 </section>
 <section id="general-topics">
@@ -235,7 +285,7 @@ You do not need example documents.</p>
 </section>
 <section id="large-language-model">
 <span id="id1"></span><h1>Large language model<a class="headerlink" href="#large-language-model" title="Link to this heading"></a></h1>
-<p>A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
+<p>Keywords are not always easy to read, and a list of categories requires that you know the subjects. A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
 By default, a connection is made with <a class="reference external" href="https://lmstudio.ai">LM Studio</a> on your own computer. The model that is loaded is used automatically.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
 
@@ -310,7 +360,7 @@ The names can differ between runs.</p>
 </section>
 <section id="own-names">
 <h1>Own names<a class="headerlink" href="#own-names" title="Link to this heading"></a></h1>
-<p>Finally, you can name the clusters yourself. Clusters that are not mentioned keep their name.</p>
+<p>Finally, you can name the clusters yourself. Look at the keywords, the word clouds and the most typical documents, and provide a dictionary with the cluster label and the name. Clusters that are not mentioned keep their name.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s1">'gadgets'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'movies'</span><span class="p">})</span>
 </pre></div>
 </div>

@@ -1,5 +1,32 @@
-A cluster label is only a number. The function :func:`clusttext.clusttext.Clusttext.set_categories` gives each cluster a name.
-This is done with word statistics or with the small embedding model. A large language model is not needed, but can be used, see the section :ref:`large_language_model`.
+Clustering results in cluster labels, but a label is only a number and does not tell what the documents have in common. For images, a quick look at the cluster is mostly enough. For texts, it would require reading the documents.
+The function :func:`clusttext.clusttext.Clusttext.set_categories` therefore gives each cluster a name. There are five manners to do this:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 40 35
+
+   * - Input
+     - Name of the cluster
+     - Use it when
+   * - 'keywords'
+     - The three words that describe the cluster best. This is the default.
+     - You want to explore the clusters.
+   * - A list
+     - The best match with your list of known categories.
+     - You know which categories to expect.
+   * - 'topics'
+     - The best match with 17 general topics.
+     - You want broad subjects, without making a list.
+   * - 'llm'
+     - A name given by a large language model.
+     - You want a readable name, and have access to a model.
+   * - A dictionary
+     - Your own name per cluster label.
+     - You have inspected the clusters.
+
+The first three use word statistics or the small embedding model. A large language model is not needed. The names do not change the clusters, and can be changed as often as you like.
+
+This section uses 400 news articles to show each of these.
 
 .. code:: python
 
@@ -19,7 +46,7 @@ Keywords
 ##############
 
 By default, the category consists of the three words that describe the cluster best. The score of a word is the average TF-IDF in the cluster minus the average in all other clusters.
-A high score is thus for words that are used frequently inside the cluster but not outside the cluster.
+A high score is thus for words that are used frequently inside the cluster but not outside the cluster. Words that are common in all documents get a low score, even if these are used often.
 
 .. code:: python
 
@@ -40,7 +67,7 @@ A high score is thus for words that are used frequently inside the cluster but n
 Word clouds
 ##############
 
-The keywords can be shown as word clouds. The larger the word, the better it describes the cluster.
+Three words are sometimes not enough to understand a cluster. A word cloud shows up to 50 keywords per cluster. The larger the word, the better it describes the cluster.
 
 .. code:: python
 
@@ -61,7 +88,7 @@ Known categories
 ################
 
 If you know which categories to expect, provide these as a list. Each cluster gets the category that is closest in meaning, which is determined with the embedding model.
-You do not need example documents.
+For each cluster, the average of its features is compared with the features of the category names. You do not need example documents.
 
 .. code:: python
 
@@ -81,6 +108,7 @@ All 5 clusters got the correct name, and 88% of the articles are in the correct 
 
 .. note::
     There is always a closest category, even if none of the categories fit. Check the keywords if you are not sure.
+    Clusters with the same closest category are combined into one category. A few words, such as "sport and games", often work better than one word.
 
 
 General topics
@@ -98,13 +126,12 @@ If you do not know which categories to expect, use the built-in list of 17 gener
     #  4: 'sport'}
 
 
-
 .. _large_language_model:
 
 Large language model
 ####################
 
-A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
+Keywords are not always easy to read, and a list of categories requires that you know the subjects. A large language model (LLM) can think of a name for each cluster. The model reads the keywords and the most typical documents of the cluster, and the names that are already used for other clusters.
 By default, a connection is made with `LM Studio <https://lmstudio.ai>`_ on your own computer. The model that is loaded is used automatically.
 
 .. code:: python
@@ -193,7 +220,7 @@ Additional settings of the model are set with ``params``, such as ``params={'tem
 Own names
 ##############
 
-Finally, you can name the clusters yourself. Clusters that are not mentioned keep their name.
+Finally, you can name the clusters yourself. Look at the keywords, the word clouds and the most typical documents, and provide a dictionary with the cluster label and the name. Clusters that are not mentioned keep their name.
 
 .. code:: python
 

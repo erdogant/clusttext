@@ -9,7 +9,7 @@
   <title>Bag of words &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -17,11 +17,12 @@
       <script src="_static/documentation_options.js?v=e5c55224"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Silhouette" href="Cluster%20Evaluation.html" />
-    <link rel="prev" title="Pre-processing" href="Preprocessing.html" /> 
+    <link rel="prev" title="Import files" href="Preprocessing.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,16 +56,22 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Core functionalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#merge-expand-clusters">Merge/ Expand clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#generic-functions">Generic functions</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#tf-idf">TF-IDF</a></li>
@@ -72,10 +79,11 @@
 <li class="toctree-l1"><a class="reference internal" href="#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
@@ -89,31 +97,36 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -146,7 +159,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>Feature extraction converts each text into numbers, so that texts can be compared. The method is set during initialization.</p>
+  <p>Texts can not be compared directly by a computer. Feature extraction converts each text into a fixed number of values, so that documents with a similar content also have similar values.
+The choice of the method determines what <em>similar</em> means: documents that use the same words, or documents that have the same meaning.</p>
+<p>The method is set during initialization.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
 <span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'model2vec'</span><span class="p">)</span>
@@ -183,42 +198,68 @@
 </tr>
 </tbody>
 </table>
+<p>The first two methods learn only from your own documents. These are easy to explain and do not need a download.
+The last two methods use a model that is trained on large amounts of text. These also recognize documents that describe the same subject in different words.
+The <a class="reference internal" href="Performance.html"><span class="doc">Performance</span></a> section contains a comparison and an advice on which method to use.</p>
+<p>For all methods, the features of each document are scaled to the same length. A long and a short document about the same subject are therefore still similar.</p>
 <section id="bag-of-words">
 <h1>Bag of words<a class="headerlink" href="#bag-of-words" title="Link to this heading"></a></h1>
-<p>With bag of words (<em>bow</em>), the features are the number of times that each word occurs in the text. Stopwords and words with fewer than 3 letters are ignored.
-Documents are thus similar if they contain the same words. A collection of documents easily contains thousands of different words.
-The word counts are therefore reduced to a limited number of components, which is comparable to PCA.</p>
+<p>Bag of words (<em>bow</em>) is the most basic approach. The features are the number of times that each word occurs in the text, as if all words of the document are thrown into a bag. The order of the words is not used.
+Stopwords such as “the” and “and”, numbers, and words with fewer than 3 letters are ignored because these say little about the subject.</p>
+<p>Documents are thus similar if they contain the same words. A collection of documents easily contains thousands of different words. The 400 news articles that are used in this documentation contain about 12.000 different words, while each article uses only a small part of these.
+Clustering works poorly on so many features. The word counts are therefore reduced to a limited number of components, which is comparable to PCA. Words that often occur together, such as <em>film</em> and <em>actor</em>, end up in the same component.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'bow'</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The number of components has a large effect on the clusters. If you have an indication of the number of topics, set <code class="docutils literal notranslate"><span class="pre">n_components</span></code> to about that number.
-See the performance section for a comparison.</p>
+<p>The number of components has a large effect on the clusters. With few components, only the main subjects remain. With many components, more details are included but also more noise. If you have an indication of the number of topics, set <code class="docutils literal notranslate"><span class="pre">n_components</span></code> to about that number.
+See the <a class="reference internal" href="Performance.html"><span class="doc">Performance</span></a> section for a comparison.</p>
 </section>
 <section id="tf-idf">
 <h1>TF-IDF<a class="headerlink" href="#tf-idf" title="Link to this heading"></a></h1>
-<p>Term Frequency-Inverse Document Frequency (<em>tfidf</em>) is similar to bag of words, but words that occur in many documents get a lower weight. More weight is thus given to the words that make a document different from the others.</p>
+<p>A disadvantage of bag of words is that each word is equally important. In a collection of news articles, the word <em>year</em> occurs in most articles and does not help to separate the subjects, while the word <em>parliament</em> does.</p>
+<p>Term Frequency-Inverse Document Frequency (<em>tfidf</em>) solves this by combining two values:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Term frequency</strong>: How often the word occurs in the document. The logarithm is used, because a word that occurs 20 times is not 20 times as important.</p></li>
+<li><p><strong>Inverse document frequency</strong>: A weight that is lower when the word occurs in more documents.</p></li>
+</ul>
+</div></blockquote>
+<div class="math notranslate nohighlight">
+\[w_{t,d} = \left(1 + \ln(tf_{t,d})\right) \cdot \left(1 + \ln\frac{1 + N}{1 + df_t}\right)\]</div>
+<p>where <em>tf</em> is the number of times that word <em>t</em> occurs in document <em>d</em>, <em>df</em> is the number of documents that contain the word, and <em>N</em> is the total number of documents.
+More weight is thus given to the words that make a document different from the others. The weights are reduced to a limited number of components in the same manner as for bag of words.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'tfidf'</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>This weight is also used to determine the keywords of each cluster, whatever method is used for the features. See the <a class="reference internal" href="Categories.html"><span class="doc">Categories</span></a> section.</p>
 </section>
 <section id="model2vec">
 <h1>Model2vec<a class="headerlink" href="#model2vec" title="Link to this heading"></a></h1>
-<p>With word counts, the words <em>car</em> and <em>vehicle</em> have nothing in common. A pre-trained model has learned from large amounts of text that these words are similar.
-<a class="reference external" href="https://github.com/MinishLab/model2vec">Model2vec</a> is a small and fast model for this purpose. It averages over all words in the text and there is no maximum length.</p>
+<p>With word counts, the words <em>car</em> and <em>vehicle</em> have nothing in common, just as <em>car</em> and <em>banana</em>. A pre-trained model has learned from large amounts of text which words are used in the same manner, and gives these words similar features.
+<a class="reference external" href="https://github.com/MinishLab/model2vec">Model2vec</a> is a small and fast model for this purpose. The features of a document are the average over all its words, and there is no maximum length.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'model2vec'</span><span class="p">)</span>
+
+<span class="c1"># Similarity between words. A value of 1 is the same, and 0 is not similar.</span>
+<span class="n">feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_feat</span><span class="p">([</span><span class="s1">'car'</span><span class="p">,</span> <span class="s1">'vehicle'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">feat</span> <span class="o">@</span> <span class="n">feat</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># [[1.   0.72 0.04]</span>
+<span class="c1">#  [0.72 1.   0.04]</span>
+<span class="c1">#  [0.04 0.04 1.  ]]</span>
 </pre></div>
 </div>
+<p>This is the default method because it does not need a GPU, works without knowing the number of topics, and can also compare a cluster with the name of a category.
+A limitation is that each word always has the same features, whatever the context is.</p>
 </section>
 <section id="bert">
 <h1>BERT<a class="headerlink" href="#bert" title="Link to this heading"></a></h1>
-<p>BERT models also take into account the context, such as <em>bank</em> in “river bank” and “savings bank”. These models are slower, and require an additional installation:</p>
+<p>BERT models also take into account the context. The word <em>bank</em> has a different meaning in “river bank” and “savings bank”, and will also get different features. These models are slower, and require an additional installation:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pip install clusttext[bert]</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'bert'</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>BERT models only read the first few hundred words of a text. In <code class="docutils literal notranslate"><span class="pre">clusttext</span></code>, longer texts are divided into chunks for which the average is used. The entire text is therefore always used.</p>
+<p>BERT models only read the first few hundred words of a text and ignore the rest. In <code class="docutils literal notranslate"><span class="pre">clusttext</span></code>, longer texts are divided into chunks for which the average is used. The entire text is therefore always used.</p>
 </section>
 <section id="languages-and-other-models">
 <h1>Languages and other models<a class="headerlink" href="#languages-and-other-models" title="Link to this heading"></a></h1>
@@ -261,7 +302,7 @@ See the performance section for a comparison.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Preprocessing.html" class="btn btn-neutral float-left" title="Pre-processing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Preprocessing.html" class="btn btn-neutral float-left" title="Import files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="Cluster%20Evaluation.html" class="btn btn-neutral float-right" title="Silhouette" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Main functions &mdash; clusttext clusttext documentation</title>
+  <title>Core functionalities &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -20,7 +20,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Pre-processing" href="Preprocessing.html" />
+    <link rel="next" title="Import files" href="Preprocessing.html" />
     <link rel="prev" title="Installation Examples" href="Installation.html" /> 
 </head>
 
@@ -55,23 +55,41 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Main functions</a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Core functionalities</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#fit-and-transform">Fit and transform</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#embedding">Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#import-data">import_data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extract-feat">extract_feat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#embedding">embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cluster">cluster</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#unique">unique</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#move-to-dir">move_to_dir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-functions">Other functions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#merge-expand-clusters">Merge/ Expand clusters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#force-to-k-clusters">Force to K clusters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#set-clusters-by-dendrogram-threshold">Set clusters by dendrogram threshold</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#generic-functions">Generic functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#listdir">listdir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preprocessing">preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#llm">LLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#set-logger">set_logger</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
@@ -79,10 +97,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
@@ -96,31 +115,36 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -143,7 +167,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Main functions</li>
+      <li class="breadcrumb-item active">Core functionalities</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/core_functions.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -153,9 +177,11 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>This section describes the main functions of <code class="docutils literal notranslate"><span class="pre">clusttext</span></code>. The names are the same as in <code class="docutils literal notranslate"><span class="pre">clustimage</span></code> where possible.</p>
-<section id="main-functions">
-<h1>Main functions<a class="headerlink" href="#main-functions" title="Link to this heading"></a></h1>
+  <p>This section describes the core functionalities of <code class="docutils literal notranslate"><span class="pre">clusttext</span></code>.
+The names and the logic are the same as in <code class="docutils literal notranslate"><span class="pre">clustimage</span></code> where possible.</p>
+<section id="core-functionalities">
+<h1>Core functionalities<a class="headerlink" href="#core-functionalities" title="Link to this heading"></a></h1>
+<p>The core functionalities of <code class="docutils literal notranslate"><span class="pre">clusttext</span></code> allow you to read and pre-process the documents, determine the optimal number of clusters, describe the clusters, and use the model for new documents.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 25.0%" />
@@ -173,35 +199,44 @@
 <tr class="row-odd"><td><p>cluster()</p></td>
 <td><p>Cluster again with other settings, without reading the documents again.</p></td>
 </tr>
-<tr class="row-even"><td><p>unique()</p></td>
-<td><p>Find the most typical document per cluster.</p></td>
+<tr class="row-even"><td><p>set_categories()</p></td>
+<td><p>Give each cluster a name.</p></td>
 </tr>
 <tr class="row-odd"><td><p>keywords()</p></td>
 <td><p>Find the words that describe each cluster best.</p></td>
 </tr>
-<tr class="row-even"><td><p>set_categories()</p></td>
-<td><p>Give each cluster a name.</p></td>
+<tr class="row-even"><td><p>unique()</p></td>
+<td><p>Find the most typical document per cluster.</p></td>
 </tr>
-<tr class="row-odd"><td><p>scatter()</p></td>
-<td><p>Interactive or static scatter plot of the documents.</p></td>
-</tr>
-<tr class="row-even"><td><p>documents()</p></td>
+<tr class="row-odd"><td><p>documents()</p></td>
 <td><p>Summarize the categories per document.</p></td>
 </tr>
-<tr class="row-odd"><td><p>find()</p></td>
+<tr class="row-even"><td><p>find()</p></td>
 <td><p>Find the most similar documents for a new document.</p></td>
 </tr>
-<tr class="row-even"><td><p>predict()</p></td>
+<tr class="row-odd"><td><p>predict()</p></td>
 <td><p>Predict the category of a new document.</p></td>
 </tr>
-<tr class="row-odd"><td><p>move_to_dir()</p></td>
+<tr class="row-even"><td><p>move_to_dir()</p></td>
 <td><p>Copy or move the files into one directory per category.</p></td>
 </tr>
 </tbody>
 </table>
+<p>The examples on this page use 400 news articles in 5 categories: business, entertainment, politics, sport and tech. The true categories in <em>y</em> are only used to check the results.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
+
+<span class="c1"># Load 400 news articles in 5 categories</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://huggingface.co/datasets/SetFit/bbc-news/resolve/main/test.jsonl'</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][:</span><span class="mi">400</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="s1">'label_text'</span><span class="p">][:</span><span class="mi">400</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+</pre></div>
+</div>
 <section id="fit-and-transform">
 <h2>Fit and transform<a class="headerlink" href="#fit-and-transform" title="Link to this heading"></a></h2>
-<p>The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.fit_transform" title="clusttext.clusttext.Clusttext.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.fit_transform()</span></code></a> performs all steps to go from documents to clusters. The input can be:</p>
+<p>The <em>fit_transform</em> function detects natural groups or clusters of documents. It performs all steps to go from documents to clusters: reading, pre-processing, extracting the features, computing the coordinates for the scatter plot, and evaluating the optimal number of clusters.
+Based on the clustering results, the keywords and the most typical document per cluster are also determined.</p>
+<p>The input can be:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>A path to a directory. All txt, md, pdf and docx files are read, including those in subdirectories.</p></li>
@@ -210,83 +245,367 @@
 <li><p>A pandas DataFrame, for which the first column contains the texts and the index contains the names.</p></li>
 </ul>
 </div></blockquote>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
-
-<span class="c1"># Initialize</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
 
-<span class="c1"># Cluster all documents in a directory</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'c://temp//documents'</span><span class="p">)</span>
+<span class="c1"># Cluster the articles</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The fit_transform contains 5 functionalities that can also be used separately, which provides more control:</p>
+<p>Files that can not be read, or that contain no text such as scanned PDF files, are skipped with a warning. One damaged file does thus not stop the analysis.</p>
+<p>All parameters are described here: <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.fit_transform" title="clusttext.clusttext.Clusttext.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.fit_transform()</span></code></a></p>
+<p>The fit_transform contains 4 core functionalities that can also be used separately, which provides more control. These are described below:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>import_data()</p></li>
 <li><p>extract_feat()</p></li>
 <li><p>embedding()</p></li>
 <li><p>cluster()</p></li>
-<li><p>set_categories()</p></li>
 </ul>
 </div></blockquote>
 </section>
-<section id="results">
-<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
-<p>The results are returned as a dictionary, and are also stored in <code class="docutils literal notranslate"><span class="pre">cl.results</span></code>. Each value contains one item per document.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys(['text', 'clean', 'pathnames', 'filenames', 'document', 'feat', 'xycoord', 'labels', 'categories'])</span>
+<section id="import-data">
+<h2>import_data<a class="headerlink" href="#import-data" title="Link to this heading"></a></h2>
+<p>The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.import_data" title="clusttext.clusttext.Clusttext.import_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.import_data()</span></code></a> accepts all types of input that are mentioned above. The following steps are taken, for which the parameters are set during initialization:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>The text is read from the files with a specific extension (<em>ext</em>).</p></li>
+<li><p>Long documents are optionally split into chapters or chunks (<em>split</em>, <em>chunk_size</em>).</p></li>
+<li><p>The texts are cleaned (<em>params_preprocessing</em>).</p></li>
+<li><p>Independent of the input, a dict is returned in a consistent manner.</p></li>
+</ol>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
 
-<span class="c1"># text       : Original text</span>
-<span class="c1"># clean      : Text after pre-processing</span>
-<span class="c1"># pathnames  : Absolute location of the files (None if the input is text)</span>
-<span class="c1"># filenames  : Name of the files</span>
-<span class="c1"># document   : Number of the document. Parts of a document that is split have the same number</span>
-<span class="c1"># feat       : Extracted features</span>
-<span class="c1"># xycoord    : Coordinates of the documents in the scatter plot</span>
-<span class="c1"># labels     : Cluster labels</span>
-<span class="c1"># categories : Name of the cluster</span>
-</pre></div>
-</div>
-<p>Some results are only added after using another function:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># categories_llm : Name of the cluster given by the LLM, after cl.set_categories('llm')</span>
-<span class="c1"># xycoord_tsne   : t-SNE coordinates, after cl.scatter() if embedding is not 'tsne'</span>
-<span class="c1"># xycoord_pca    : PCA coordinates, after cl.scatter() if embedding is not 'pca'</span>
+<span class="c1"># Read and clean the texts</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="c1"># dict_keys(['text', 'clean', 'pathnames', 'filenames', 'document'])</span>
 </pre></div>
 </div>
 </section>
-<section id="embedding">
-<h2>Embedding<a class="headerlink" href="#embedding" title="Link to this heading"></a></h2>
-<p>The features are mapped to x,y coordinates for the scatter plot. The method is set during initialization.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Default: documents that are similar are placed close to each other</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'tsne'</span><span class="p">)</span>
+<section id="extract-feat">
+<h2>extract_feat<a class="headerlink" href="#extract-feat" title="Link to this heading"></a></h2>
+<p>A computer can not compare texts directly. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.extract_feat" title="clusttext.clusttext.Clusttext.extract_feat"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.extract_feat()</span></code></a> therefore converts each text into a row of numbers. The method is set during initialization:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘bow’ : Bag of words</p></li>
+<li><p>‘tfidf’ : Term Frequency-Inverse Document Frequency</p></li>
+<li><p>‘model2vec’ : Small pre-trained model (default)</p></li>
+<li><p>‘bert’ : BERT model</p></li>
+</ul>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_feat</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'clean'</span><span class="p">])</span>
 
-<span class="c1"># The two principal components with the most variation. Faster, but clusters can overlap</span>
-<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'pca'</span><span class="p">)</span>
+<span class="c1"># 400 articles that are described with 256 features</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="c1"># (400, 256)</span>
 </pre></div>
 </div>
-<p>For the methods <em>bow</em> and <em>tfidf</em>, the clusters are by default also detected on these coordinates. The clusters can thus change with another embedding. Use <code class="docutils literal notranslate"><span class="pre">cluster_space='high'</span></code> to cluster on the features.</p>
+<p>The methods are explained in the <a class="reference internal" href="Feature%20Extraction.html"><span class="doc">Feature Extraction</span></a> section.</p>
+</section>
+<section id="embedding">
+<h2>embedding<a class="headerlink" href="#embedding" title="Link to this heading"></a></h2>
+<p>A scatter plot has two dimensions while the texts are described with many more features. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.embedding" title="clusttext.clusttext.Clusttext.embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.embedding()</span></code></a> maps the features to x,y coordinates. There are two methods:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>t-SNE</strong> (default) places documents that are similar close to each other. Clusters are therefore well separated in the plot. The distance between two clusters that are far apart has little meaning.</p></li>
+<li><p><strong>PCA</strong> shows the two directions in the data with the most variation. It is faster, and the distances are a direct projection of the data, but clusters can overlap because the variation in all other directions is not shown.</p></li>
+</ul>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Default</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'tsne'</span><span class="p">)</span>
+
+<span class="c1"># Use the first two principal components</span>
+<span class="n">cl_pca</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">embedding</span><span class="o">=</span><span class="s1">'pca'</span><span class="p">)</span>
+<span class="n">cl_pca</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">cl_pca</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
+<span class="n">cl_pca</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">)</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id1">
+<caption><span class="caption-text">Left: t-SNE. Right: PCA. The clusters are the same in both plots.</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figCF0" src="_images/scatter_static.png" /></p></td>
+<td><p><img alt="figCF1" src="_images/scatter_pca.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>For <em>model2vec</em> and <em>bert</em>, the coordinates are only used for visualization and the clusters are detected on all features.
+For <em>bow</em> and <em>tfidf</em>, the clusters are by default detected on the coordinates. The clusters can thus change with another embedding. This can be changed with the parameter <code class="docutils literal notranslate"><span class="pre">cluster_space</span></code>, see <a class="reference internal" href="Cluster%20Evaluation.html"><span class="doc">Cluster Evaluation</span></a>.</p>
+</section>
+<section id="cluster">
+<h2>cluster<a class="headerlink" href="#cluster" title="Link to this heading"></a></h2>
+<p>The <em>cluster</em> function is build on <a class="reference external" href="https://erdogant.github.io/clusteval">clusteval</a>, which is a python package that provides various evaluation methods for unsupervised cluster validation.
+It can be run after <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> to try other settings, without repeating the steps of reading, pre-processing and feature extraction.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="c1"># Use another cluster method</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">'kmeans'</span><span class="p">)</span>
+
+<span class="c1"># Use another evaluation method and search space</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">'dbindex'</span><span class="p">,</span> <span class="n">min_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Return to the default settings</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>After each run, the previous categories are replaced by the keywords of the new clusters. Set your own categories thus after you are satisfied with the clusters.</p>
+<p>All parameters are described here: <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.cluster" title="clusttext.clusttext.Clusttext.cluster"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.cluster()</span></code></a></p>
 </section>
 <section id="unique">
 <h2>unique<a class="headerlink" href="#unique" title="Link to this heading"></a></h2>
-<p>The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.unique" title="clusttext.clusttext.Clusttext.unique"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.unique()</span></code></a> returns the most typical document per cluster. This is the document that is closest to the center of the cluster. It is automatically computed after clustering.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results_unique</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-<span class="c1"># dict_keys(['labels', 'idx', 'filenames', 'pathnames', 'xycoord_center'])</span>
+<p>A quick manner to understand a cluster is to read its most typical document. The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.unique" title="clusttext.clusttext.Clusttext.unique"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.unique()</span></code></a> first computes the center of each cluster in the feature space, and then takes the document that is closest to the center.
+This is automatically computed after clustering and stored in <code class="docutils literal notranslate"><span class="pre">cl.results_unique</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
 
-<span class="c1"># The text of the most typical document in the first cluster</span>
-<span class="n">idx</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results_unique</span><span class="p">[</span><span class="s1">'idx'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">idx</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">cl</span><span class="o">.</span><span class="n">results_unique</span><span class="p">[</span><span class="s1">'idx'</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">][</span><span class="n">idx</span><span class="p">],</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">idx</span><span class="p">][:</span><span class="mi">50</span><span class="p">])</span>
+
+<span class="c1"># tech - format wars could  confuse users  technology firms</span>
+<span class="c1"># politics - more reforms ahead says milburn labour will contin</span>
+<span class="c1"># business - asia shares defy post-quake gloom indonesian  indi</span>
+<span class="c1"># entertainment - surprise win for anti-bush film michael moore s an</span>
+<span class="c1"># sport - moody joins up with england lewis moody has flown</span>
 </pre></div>
 </div>
 </section>
-<section id="move-to-dir">
-<h2>move_to_dir<a class="headerlink" href="#move-to-dir" title="Link to this heading"></a></h2>
-<p>The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.move_to_dir" title="clusttext.clusttext.Clusttext.move_to_dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.move_to_dir()</span></code></a> organizes your files. For each category, a directory is created in which the files are copied.
-Files that already exist are not overwritten, unless <code class="docutils literal notranslate"><span class="pre">overwrite=True</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Copy the files</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span><span class="s1">'c://temp//sorted'</span><span class="p">)</span>
+<section id="other-functions">
+<h2>Other functions<a class="headerlink" href="#other-functions" title="Link to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>The functions <code class="docutils literal notranslate"><span class="pre">keywords</span></code> and <code class="docutils literal notranslate"><span class="pre">set_categories</span></code> are described in the <a class="reference internal" href="Categories.html"><span class="doc">Categories</span></a> section.</p></li>
+<li><p>The functions <code class="docutils literal notranslate"><span class="pre">find</span></code> and <code class="docutils literal notranslate"><span class="pre">predict</span></code> are described in the <a class="reference internal" href="Find.html"><span class="doc">Find/Predict</span></a> section.</p></li>
+<li><p>The function <code class="docutils literal notranslate"><span class="pre">documents</span></code> is useful for documents that are split, and is shown in the <a class="reference internal" href="Examples.html"><span class="doc">Examples</span></a> section.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="output">
+<h1>Output<a class="headerlink" href="#output" title="Link to this heading"></a></h1>
+<p>The results are returned by <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.fit_transform" title="clusttext.clusttext.Clusttext.fit_transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.fit_transform()</span></code></a> and are also stored in <code class="docutils literal notranslate"><span class="pre">cl.results</span></code>. It is a dictionary in which each value contains one item per document, or one item per part when the documents are split.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>text</p></td>
+<td><p>Original text.</p></td>
+</tr>
+<tr class="row-odd"><td><p>clean</p></td>
+<td><p>Text after pre-processing.</p></td>
+</tr>
+<tr class="row-even"><td><p>pathnames</p></td>
+<td><p>Path to the file. This is None if the input is text.</p></td>
+</tr>
+<tr class="row-odd"><td><p>filenames</p></td>
+<td><p>Name of the file.</p></td>
+</tr>
+<tr class="row-even"><td><p>document</p></td>
+<td><p>Number of the document. Parts of the same document have the same number.</p></td>
+</tr>
+<tr class="row-odd"><td><p>feat</p></td>
+<td><p>Extracted features.</p></td>
+</tr>
+<tr class="row-even"><td><p>xycoord</p></td>
+<td><p>Coordinates of the documents in the scatter plot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>labels</p></td>
+<td><p>Cluster labels.</p></td>
+</tr>
+<tr class="row-even"><td><p>categories</p></td>
+<td><p>Name of the cluster.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Some results are only added after using another function:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>categories_llm</p></td>
+<td><p>Name of the cluster given by the large language model, after <code class="docutils literal notranslate"><span class="pre">cl.set_categories('llm')</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>xycoord_tsne</p></td>
+<td><p>t-SNE coordinates, after <code class="docutils literal notranslate"><span class="pre">cl.scatter()</span></code> if the embedding is not ‘tsne’.</p></td>
+</tr>
+<tr class="row-even"><td><p>xycoord_pca</p></td>
+<td><p>PCA coordinates, after <code class="docutils literal notranslate"><span class="pre">cl.scatter()</span></code> if the embedding is not ‘pca’.</p></td>
+</tr>
+</tbody>
+</table>
+<p>All values have the same order. This makes it easy to select the documents of a cluster:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select the documents that belong to cluster label 0</span>
+<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
 
-<span class="c1"># Move the files</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span><span class="s1">'c://temp//sorted'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'move'</span><span class="p">)</span>
+<span class="c1"># Number of documents</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Iloc</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="c1"># 75</span>
+
+<span class="c1"># Names, texts and coordinates of these documents</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'filenames'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+
+<span class="c1"># Store the results in a table</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'filenames'</span><span class="p">,</span> <span class="s1">'labels'</span><span class="p">,</span> <span class="s1">'categories'</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1">#   filenames  labels     categories</span>
+<span class="c1"># 0    text_0       3  entertainment</span>
+<span class="c1"># 1    text_1       4          sport</span>
+<span class="c1"># 2    text_2       2       business</span>
+</pre></div>
+</div>
+</section>
+<section id="merge-expand-clusters">
+<h1>Merge/ Expand clusters<a class="headerlink" href="#merge-expand-clusters" title="Link to this heading"></a></h1>
+<p>The number of clusters is optimized, but there is not always a single correct answer. The same articles can be divided into a few broad subjects or into many specific ones.
+When desired, the number of clusters can therefore be changed manually.</p>
+<section id="force-to-k-clusters">
+<h2>Force to K clusters<a class="headerlink" href="#force-to-k-clusters" title="Link to this heading"></a></h2>
+<p>The clusters are fixed to a specific number by using the same value for <code class="docutils literal notranslate"><span class="pre">min_clust</span></code> and <code class="docutils literal notranslate"><span class="pre">max_clust</span></code>. Let’s first merge the 5 clusters into 3.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set to 3 clusters</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">min_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">dendrogram</span><span class="p">()</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id2">
+<caption><span class="caption-text">Scatter plot and dendrogram when we force to 3 clusters.</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figCF2" src="_images/scatter_3_clusters.png" /></p></td>
+<td><p><img alt="figCF3" src="_images/dendrogram_3_clusters.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>The clusters for sport and entertainment did not change, but the articles about politics, business and technology are now merged into one cluster.</p>
+<p>Now expand the number of clusters to 8.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set to 8 clusters</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">min_clust</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">max_clust</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">dendrogram</span><span class="p">()</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id3">
+<caption><span class="caption-text">Scatter plot and dendrogram when we force to 8 clusters.</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figCF4" src="_images/scatter_8_clusters.png" /></p></td>
+<td><p><img alt="figCF5" src="_images/dendrogram_8_clusters.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>The keywords show that more specific subjects are found. Sport is divided into mostly football and rugby (<em>club, england, chelsea</em>) and mostly tennis and athletics (<em>australian, seed, win</em>), music (<em>band, album, rock</em>) is separated from film, and games (<em>games, nintendo, gamers</em>) are separated from the other articles about technology.</p>
+</section>
+<section id="set-clusters-by-dendrogram-threshold">
+<h2>Set clusters by dendrogram threshold<a class="headerlink" href="#set-clusters-by-dendrogram-threshold" title="Link to this heading"></a></h2>
+<p>Another manner to change the number of clusters is by specifying the height at which the dendrogram is cut. The number of clusters is automatically derived from that point.
+The height is shown on the y-axis of the dendrogram. Use <code class="docutils literal notranslate"><span class="pre">update_labels=True</span></code> to store the new clusters. Otherwise, only the plot changes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Return to the optimal number of clusters</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">()</span>
+
+<span class="c1"># Look at the y-axis of the dendrogram and specify the height</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">dendrogram</span><span class="p">(</span><span class="n">max_d</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">update_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">])))</span>
+<span class="c1"># 8</span>
+</pre></div>
+</div>
+<p>The dendrogram is only available for <code class="docutils literal notranslate"><span class="pre">cluster='agglomerative'</span></code>, which is the default.</p>
+</section>
+</section>
+<section id="move-files-based-on-the-clusters">
+<h1>Move files based on the clusters<a class="headerlink" href="#move-files-based-on-the-clusters" title="Link to this heading"></a></h1>
+<p>The function <a class="reference internal" href="clusttext.clusttext.html#clusttext.clusttext.Clusttext.move_to_dir" title="clusttext.clusttext.Clusttext.move_to_dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.clusttext.Clusttext.move_to_dir()</span></code></a> organizes your files on disk. For each category, a directory is created in which the files are placed. Clusters with the same category are placed in the same directory.
+It is thus important to first inspect the clusters and give these a name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Step 1. Cluster the files in a directory</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="s1">'c://temp//documents'</span><span class="p">)</span>
+
+<span class="c1"># Step 2. Inspect the clusters</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">keywords</span><span class="p">()</span>
+
+<span class="c1"># Step 3. Name the clusters. Clusters that are not mentioned keep their keywords as name.</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s1">'invoices'</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s1">'contracts'</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s1">'reports'</span><span class="p">})</span>
+
+<span class="c1"># Step 4. Copy the files into the directories</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">move_to_dir</span><span class="p">(</span><span class="s1">'c://temp//sorted'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>By default, the files are copied and the originals are not changed. Use <code class="docutils literal notranslate"><span class="pre">action='move'</span></code> to move the files.
+Files that already exist in the destination are not overwritten, unless <code class="docutils literal notranslate"><span class="pre">overwrite=True</span></code>. The returned dictionary contains the new location of each file.
+Documents that are split are placed in the directory of their most common category.</p>
+</section>
+<section id="plotting">
+<h1>Plotting<a class="headerlink" href="#plotting" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">clusttext</span></code> has various plotting functionalities:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>scatter: Interactive or static scatter plot of the documents. See <a class="reference internal" href="Examples.html"><span class="doc">Examples</span></a>.</p></li>
+<li><p>plot_wordcloud: Word cloud per cluster. See <a class="reference internal" href="Categories.html"><span class="doc">Categories</span></a>.</p></li>
+<li><p>plot_find: Similar documents for the input of <code class="docutils literal notranslate"><span class="pre">find</span></code>. See <a class="reference internal" href="Find.html"><span class="doc">Find/Predict</span></a>.</p></li>
+<li><p>dendrogram: Tree that shows how the documents are merged into clusters.</p></li>
+<li><p>clusteval.plot: Score for each number of clusters. See <a class="reference internal" href="Cluster%20Evaluation.html"><span class="doc">Cluster Evaluation</span></a>.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="generic-functions">
+<h1>Generic functions<a class="headerlink" href="#generic-functions" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">clusttext</span></code> contains various generic functions that are internally used but may be useful too in other applications.</p>
+<section id="listdir">
+<h2>listdir<a class="headerlink" href="#listdir" title="Link to this heading"></a></h2>
+<p>Recursively list the documents in a directory. Details can be found here: <a class="reference internal" href="clusttext.clusttext.html#clusttext.utils.listdir" title="clusttext.utils.listdir"><code class="xref py py-func docutils literal notranslate"><span class="pre">clusttext.utils.listdir()</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
+
+<span class="c1"># Only the pdf files, but not those in the directory "archive"</span>
+<span class="n">pathnames</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s1">'c://temp//documents'</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="p">[</span><span class="s1">'pdf'</span><span class="p">],</span> <span class="n">black_list</span><span class="o">=</span><span class="p">[</span><span class="s1">'archive'</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="preprocessing">
+<h2>preprocessing<a class="headerlink" href="#preprocessing" title="Link to this heading"></a></h2>
+<p>Clean one or multiple texts. See the <a class="reference internal" href="Preprocessing.html"><span class="doc">Preprocessing</span></a> section.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">preprocessing</span>
+
+<span class="n">preprocessing</span><span class="p">(</span><span class="s1">'Visit https://erdogant.github.io for 10 examples!'</span><span class="p">)</span>
+<span class="c1"># 'Visit for 10 examples!'</span>
+</pre></div>
+</div>
+</section>
+<section id="llm">
+<h2>LLM<a class="headerlink" href="#llm" title="Link to this heading"></a></h2>
+<p>Connect with a large language model on your own computer or in the cloud. See the section <a class="reference internal" href="Categories.html#large-language-model"><span class="std std-ref">Large language model</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">LLM</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="s1">'http://localhost:1234/v1/chat/completions'</span><span class="p">)</span>
+<span class="n">llm</span><span class="o">.</span><span class="n">prompt</span><span class="p">(</span><span class="s1">'What is the capital of France?'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="set-logger">
+<h2>set_logger<a class="headerlink" href="#set-logger" title="Link to this heading"></a></h2>
+<p>Change which messages are shown. The options are ‘silent’, ‘error’, ‘warning’, ‘info’ and ‘debug’.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_logger</span>
+
+<span class="c1"># Only show warnings and errors</span>
+<span class="n">set_logger</span><span class="p">(</span><span class="s1">'warning'</span><span class="p">)</span>
 </pre></div>
 </div>
 <hr>
@@ -304,7 +623,7 @@ Files that already exist are not overwritten, unless <code class="docutils liter
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="Installation.html" class="btn btn-neutral float-left" title="Installation Examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Preprocessing.html" class="btn btn-neutral float-right" title="Pre-processing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Preprocessing.html" class="btn btn-neutral float-right" title="Import files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

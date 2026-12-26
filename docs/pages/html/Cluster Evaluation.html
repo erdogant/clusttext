@@ -9,7 +9,7 @@
   <title>Silhouette &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -17,6 +17,7 @@
       <script src="_static/documentation_options.js?v=e5c55224"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -55,16 +56,22 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Core functionalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#merge-expand-clusters">Merge/ Expand clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#generic-functions">Generic functions</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
@@ -72,10 +79,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#comparison">Comparison</a></li>
@@ -89,31 +97,36 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -146,8 +159,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>For the detection of the optimal number of clusters, the python library <a class="reference external" href="https://erdogant.github.io/clusteval">clusteval</a> is utilized to evaluate the <strong>goodness</strong> of clusters.
-The clustering approach can be set to <em>agglomerative</em>, <em>kmeans</em>, <em>dbscan</em> and <em>hdbscan</em>, for which <code class="docutils literal notranslate"><span class="pre">clusteval</span></code> searches across the number of clusters.</p>
+  <p>Clustering always results in clusters, also when there are no groups in the data. The most important question is therefore how many clusters there are, and how good these are.
+For the detection of the optimal number of clusters, the python library <a class="reference external" href="https://erdogant.github.io/clusteval">clusteval</a> is utilized to evaluate the <strong>goodness</strong> of clusters.
+The clustering approach can be set to <em>agglomerative</em>, <em>kmeans</em>, <em>dbscan</em> and <em>hdbscan</em>, for which <code class="docutils literal notranslate"><span class="pre">clusteval</span></code> searches across the space of clusters and method-parameters to determine the optimal number of clusters for the input documents.</p>
 <p><strong>Cluster evaluation can be performed based on:</strong></p>
 <blockquote>
 <div><ul class="simple">
@@ -156,7 +170,7 @@ The clustering approach can be set to <em>agglomerative</em>, <em>kmeans</em>, <
 <li><p>Derivative method</p></li>
 </ul>
 </div></blockquote>
-<p>In this section, 400 news articles in 5 categories are clustered with the different methods.</p>
+<p>In this section, 400 news articles in 5 categories are clustered with the different methods. The true categories are known for these articles, which allows us to check whether each method finds the right number of clusters.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
@@ -168,9 +182,13 @@ The clustering approach can be set to <em>agglomerative</em>, <em>kmeans</em>, <
 </div>
 <section id="silhouette">
 <h1>Silhouette<a class="headerlink" href="#silhouette" title="Link to this heading"></a></h1>
-<p>The silhouette value is a measure of how similar a sample is to its own cluster compared to other clusters.
-The scores range between [-1, 1], where a high value indicates that the sample matches well with its own cluster and poorly with the neighboring clusters.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
+<p>The silhouette value is a measure of how similar a sample is to its own cluster (cohesion) compared to other clusters (separation).
+The scores range between [-1, 1], where a high value indicates that the document is well matched to its own cluster and poorly matched to neighboring clusters.
+The silhouette approach is a sample-wise approach, which means that a silhouette score is computed for each document. If most documents have a high value, then the clustering configuration is appropriate.
+If many documents have a low or negative value, then the clustering configuration may have too many or too few clusters.</p>
+<p>The average score is computed for each number of clusters between <code class="docutils literal notranslate"><span class="pre">min_clust</span></code> and <code class="docutils literal notranslate"><span class="pre">max_clust</span></code>, and the number with the highest score is selected. This is the default method.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Feature extraction and cluster evaluation</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="s1">'agglomerative'</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="s1">'silhouette'</span><span class="p">)</span>
 
 <span class="c1"># Plot the cluster evaluation</span>
@@ -187,13 +205,26 @@ The scores range between [-1, 1], where a high value indicates that the sample m
 </tr>
 </tbody>
 </table>
-<p>The highest score is found for 5 clusters, which is also the true number of categories.</p>
+<p>The highest score is found for 5 clusters, which is also the true number of categories.
+The dendrogram shows how the documents are merged step by step, from single documents at the bottom to one cluster at the top. The horizontal line is the height at which the tree is cut into clusters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The silhouette scores of texts can be much lower than 1. The highest score is only 0.09 in this example, because documents about the same subject still differ in many details. Look at the position of the peak instead of the height of the score.</p>
+</div>
 </section>
 <section id="dbindex">
 <h1>DBindex<a class="headerlink" href="#dbindex" title="Link to this heading"></a></h1>
-<p>The Davies-Bouldin index (DBI) is based on the distances within and between the clusters. The lower the value, the better the clusters are separated.
-After the <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code>, other approaches can be tried with <code class="docutils literal notranslate"><span class="pre">cluster()</span></code>, without reading and pre-processing the documents again.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">'dbindex'</span><span class="p">)</span>
+<p>The Davies-Bouldin index (DBI) is a metric for evaluating clustering algorithms.
+This is an internal evaluation scheme, which means that the clustering result is evaluated based on the data that is clustered itself.
+For each cluster, the spread within the cluster is compared with the distance to the other clusters. The lower the value, the tighter the clusters and the better the separation between the clusters.</p>
+<div class="math notranslate nohighlight">
+\[DB = \frac{1}{k} \sum_{i=1}^{k} \max_{j \neq i} \frac{s_i + s_j}{d_{ij}}\]</div>
+<p>where <em>k</em> is the number of clusters, <em>s</em> is the average distance between the documents in a cluster and its center, and <em>d</em> is the distance between the centers of two clusters.</p>
+<p>After the <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code>, other approaches can be tried with <code class="docutils literal notranslate"><span class="pre">cluster()</span></code>, without reading and pre-processing the documents again.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cluster differently using directly the extracted features</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">'dbindex'</span><span class="p">)</span>
+
+<span class="c1"># Plot the cluster evaluation</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -204,27 +235,64 @@ After the <code class="docutils literal notranslate"><span class="pre">fit_trans
 </tr>
 </tbody>
 </table>
-<p>The score lowers gradually and stops at 24 clusters, which is the maximum of the search space. The DBindex is thus less suitable for this data set.
+<p>The score lowers gradually and stops at 24 clusters, which is the maximum of the search space. When the optimum is at the border of the search space, no real optimum is found. The DBindex is thus less suitable for this data set.
 The search space can be changed with <code class="docutils literal notranslate"><span class="pre">min_clust</span></code> and <code class="docutils literal notranslate"><span class="pre">max_clust</span></code>.</p>
+</section>
+<section id="derivative">
+<h1>Derivative<a class="headerlink" href="#derivative" title="Link to this heading"></a></h1>
+<p>The derivative method uses the dendrogram, and is also known as the elbow method. Merging two clusters that are similar requires a small step in height, while merging two clusters that are different requires a large step.
+The method searches for the point where these steps suddenly change.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">evaluate</span><span class="o">=</span><span class="s1">'derivative'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">labels</span><span class="p">)))</span>
+<span class="c1"># 4</span>
+</pre></div>
+</div>
+<p>For the news articles, 4 clusters are detected. Two of the categories are thus merged.</p>
 </section>
 <section id="dbscan">
 <h1>DBSCAN<a class="headerlink" href="#dbscan" title="Link to this heading"></a></h1>
-<p>Density-Based Spatial Clustering of Applications with Noise finds areas with a high density. The number of clusters is not limited by <code class="docutils literal notranslate"><span class="pre">min_clust</span></code>, and documents that do not belong to a cluster are marked as noise.
-These documents have the label -1 and the category <em>noise</em>. This approach works best on the coordinates of the scatter plot (<code class="docutils literal notranslate"><span class="pre">cluster_space='low'</span></code>).</p>
+<p>Density-Based Spatial Clustering of Applications with Noise is a clustering approach that finds areas with a high density, and expands clusters from there. It differs in two ways from the methods above:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The number of clusters follows from the density of the data, and is not limited by <code class="docutils literal notranslate"><span class="pre">min_clust</span></code>.</p></li>
+<li><p>Not every document needs to be in a cluster. Documents in areas with a low density are marked as noise. These have the label -1 and the category <em>noise</em>.</p></li>
+</ul>
+</div></blockquote>
+<p>This approach works especially well for clusters with a similar density. It is recommended in combination with a low-dimensional space, such as the coordinates from t-SNE (<code class="docutils literal notranslate"><span class="pre">cluster_space='low'</span></code>).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster</span><span class="o">=</span><span class="s1">'dbscan'</span><span class="p">,</span> <span class="n">cluster_space</span><span class="o">=</span><span class="s1">'low'</span><span class="p">)</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
+
+<span class="c1"># Number of documents that are marked as noise</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">labels</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="c1"># 10</span>
+
+<span class="c1"># Scatter plot</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">)</span>
 </pre></div>
 </div>
+<table class="docutils align-center" id="id3">
+<caption><span class="caption-text">Clusters that are detected with DBSCAN.</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figCE3" src="_images/dbscan.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>Four clusters are detected and 10 articles are marked as noise. The articles about politics and business are in one cluster (<em>government, labour, election</em>), because there is no empty area between these categories in the t-SNE plot.</p>
+<p>The method <em>hdbscan</em> is an extension that can handle clusters with different densities. It requires an additional installation: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hdbscan</span></code>.</p>
 </section>
 <section id="high-or-low-dimensional-space">
 <h1>High or low dimensional space<a class="headerlink" href="#high-or-low-dimensional-space" title="Link to this heading"></a></h1>
 <p>Clustering can be performed on all features (<code class="docutils literal notranslate"><span class="pre">cluster_space='high'</span></code>) or on the two coordinates of the scatter plot (<code class="docutils literal notranslate"><span class="pre">cluster_space='low'</span></code>).</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>For <em>model2vec</em> and <em>bert</em>, the default is <em>high</em>.</p></li>
+<li><p>For <em>model2vec</em> and <em>bert</em>, the default is <em>high</em>. All information is used, but the clusters do not always match exactly with the scatter plot. A dot can have another color than the dots around it.</p></li>
 <li><p>For <em>bow</em> and <em>tfidf</em>, the default is <em>low</em>, because clustering on all components resulted in far too many clusters.</p></li>
 </ul>
 </div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cluster on the t-SNE coordinates</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">(</span><span class="n">cluster_space</span><span class="o">=</span><span class="s1">'low'</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="comparison">
 <h1>Comparison<a class="headerlink" href="#comparison" title="Link to this heading"></a></h1>
@@ -265,6 +333,7 @@ The agreement with the true categories is measured with the adjusted Rand index,
 </tbody>
 </table>
 <p>Note that <em>kmeans</em> starts at random positions and that the results can differ between runs.</p>
+<p>The true categories are mostly not available for your own documents. In that case, inspect the clusters with <code class="docutils literal notranslate"><span class="pre">keywords()</span></code> and <code class="docutils literal notranslate"><span class="pre">scatter()</span></code>. If a cluster contains multiple subjects, or if one subject is divided over multiple clusters, the number of clusters can be changed manually. See the section <em>Merge/ Expand clusters</em> in the <a class="reference internal" href="core_functions.html"><span class="doc">Core functionalities</span></a>.</p>
 <hr>
 <center>
         <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>

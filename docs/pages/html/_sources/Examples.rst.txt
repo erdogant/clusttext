@@ -1,7 +1,10 @@
+This section contains complete examples, from loading the documents to using the results. Examples of single functions can be found in the other sections.
+
 News articles
 #####################
 
-In this example, 400 news articles in 5 categories are clustered: business, entertainment, politics, sport and tech. The categories are only used to check the results.
+In this example, 400 news articles of the BBC in 5 categories are clustered: business, entertainment, politics, sport and tech. The articles contain 370 words on average.
+This data set is useful to learn how ``clusttext`` works, because the true categories are known. The categories are not used for the clustering, but only to check the results.
 
 Load data set
 ********************************
@@ -21,6 +24,8 @@ Load data set
 Cluster the articles
 ********************************
 
+The function ``fit_transform`` performs all steps with the default settings. The features are extracted with *model2vec*, and the number of clusters is determined with the silhouette score.
+
 .. code:: python
 
     # Initialize
@@ -33,13 +38,37 @@ Cluster the articles
     adjusted_rand_score(y, results['labels'])
     # 0.75
 
-    # Name the clusters
+The agreement is measured with the adjusted Rand index, for which 1 is a perfect match with the true categories and 0 is random.
+
+
+Describe the clusters
+********************************
+
+At this point, we know that there are 5 clusters but not what these are about. The keywords give a first impression.
+
+.. code:: python
+
+    for label, words in cl.keywords(n=5).items():
+        print(label, list(words))
+
+    # 0 ['mobile', 'technology', 'digital', 'users', 'people']
+    # 1 ['labour', 'party', 'blair', 'government', 'election']
+    # 2 ['shares', 'growth', 'economic', 'company', 'oil']
+    # 3 ['film', 'actor', 'actress', 'award', 'awards']
+    # 4 ['club', 'cup', 'win', 'game', 'match']
+
+The clusters are easy to recognize. We can now give each cluster the best match from a list of categories.
+
+.. code:: python
+
     cl.set_categories(['sport', 'politics', 'business', 'tech', 'entertainment'])
+    # {0: 'tech', 1: 'politics', 2: 'business', 3: 'entertainment', 4: 'sport'}
 
 
 Scatter plot
 ********************************
 
+The scatter plot shows how the articles are related.
 Each dot is an article and the color is the category. Articles that are close to each other have a similar content.
 Hover over a dot to see the name, category and first part of the text. Click on a dot to see all its results, such as the cluster label, the categories and the categories of the LLM.
 These results can also be used in the menus on the left, for example to color or filter the dots. The buttons at the top switch between the t-SNE and PCA coordinates. All coordinates are scaled between 0 and 1.
@@ -59,6 +88,8 @@ These results can also be used in the menus on the left, for example to color or
    +----------+
    | |figE0|  |
    +----------+
+
+The five categories are clearly visible. Politics and business are close to each other because some subjects, such as the economy, belong to both.
 
 Use a static scatter plot for a report or paper. This is a matplotlib figure that is created with `scatterd <https://github.com/erdogant/scatterd>`_.
 
@@ -104,16 +135,66 @@ A large language model (LLM) can think of a name for each cluster. This example 
 Typical article per cluster
 ********************************
 
+For each cluster, the most typical article is the one that is closest to the center of the cluster. Reading these few articles is a quick manner to check the names of the clusters.
+
 .. code:: python
 
     for idx in cl.results_unique['idx']:
-        print(cl.results['categories'][idx], '-', cl.results['text'][idx][:60])
+        print(cl.results['categories'][idx], '-', cl.results['text'][idx][:50])
+
+    # tech - format wars could  confuse users  technology firms
+    # politics - more reforms ahead says milburn labour will contin
+    # business - asia shares defy post-quake gloom indonesian  indi
+    # entertainment - surprise win for anti-bush film michael moore s an
+    # sport - moody joins up with england lewis moody has flown
+
+
+Cluster evaluation
+********************************
+
+How certain are we about the 5 clusters? The evaluation plot shows the score for each number of clusters, and the dendrogram shows at which height the clusters are merged.
+
+.. code:: python
+
+    cl.clusteval.plot()
+    cl.dendrogram()
+
+.. |figE3| image:: ../figs/silhouette.png
+.. |figE4| image:: ../figs/dendrogram.png
+
+.. table:: Left: The number of clusters vs. silhouette scores. Right: Dendrogram.
+   :align: center
+
+   +----------+----------+
+   | |figE3|  | |figE4|  |
+   +----------+----------+
+
+There is a clear peak at 5 clusters. See the :doc:`Cluster Evaluation <Cluster Evaluation>` section for other methods.
+
+
+Predict new articles
+********************************
+
+The model can now be used for articles that it has not seen before.
+
+.. code:: python
+
+    X_new = df['text'][400:405].tolist()
+
+    # Predict the category
+    cl.predict(X_new)
+
+    # Find the 5 most similar articles for each new article
+    cl.find(X_new, k=5, alpha=None)
+    cl.plot_find()
+
+See the :doc:`Find/Predict <Find>` section for the output and the accuracy.
 
 
 Compare two methods
 ********************************
 
-The same articles can be clustered on the words with *tfidf*. No model needs to be downloaded in this case.
+The same articles can be clustered on the words with *tfidf*. No model needs to be downloaded in this case. When two methods that work differently result in similar clusters, it is more likely that the clusters are real.
 
 .. code:: python
 
@@ -136,7 +217,7 @@ A comparison between all methods can be found in the performance section.
 Long documents
 #####################
 
-In this example, we create 200 reports with two chapters. Each chapter is a news article, and most reports therefore contain two different topics.
+Long documents often contain multiple topics. In this example, we create 200 reports with two chapters. Each chapter is a news article, and most reports therefore contain two different topics.
 
 .. code:: python
 
@@ -193,7 +274,8 @@ If a document has no chapters, it can be split into chunks. With chunks of at mo
 Organize files
 #####################
 
-In this example, all documents in a directory are clustered, and copied into one directory per category.
+In this example, all documents in a directory are clustered, and copied into one directory per category. This is useful for a directory in which files are collected for years without any structure.
+The original files are not changed.
 
 .. code:: python
 
@@ -214,6 +296,90 @@ In this example, all documents in a directory are clustered, and copied into one
 
     # Predict the category of a new document
     cl.predict('c://temp//new_document.pdf')
+
+    # Save the model, so that it can also be used for documents that are added later
+    cl.save('c://temp//model.pkl')
+
+
+Set the names of the documents
+################################
+
+If the input is a list of texts, the names are *text_0*, *text_1*, and so on. With a pandas DataFrame, you can provide your own names in the index. The first column should contain the texts.
+This is useful if the texts are stored in a table or database.
+
+.. code:: python
+
+    import pandas as pd
+    from clusttext import Clusttext
+
+    # The articles that are loaded in the first example
+    names = [f'article_{i}' for i in range(len(X))]
+    data = pd.DataFrame({'text': X}, index=names)
+
+    cl = Clusttext()
+    results = cl.fit_transform(data)
+
+    # The names are used in the results and in the plots
+    print(results['filenames'][:3])
+    # ['article_0' 'article_1' 'article_2']
+
+
+Extract the documents of a cluster
+####################################
+
+All results are stored in a dictionary with one value per document, and can be used for your own analysis.
+
+.. code:: python
+
+    import matplotlib.pyplot as plt
+
+    # Select the documents with cluster label 0
+    Iloc = cl.results['labels'] == 0
+    names = cl.results['filenames'][Iloc]
+    texts = cl.results['text'][Iloc]
+
+    # Make your own plot
+    xycoord = cl.results['xycoord']
+    plt.figure()
+    plt.scatter(xycoord[:, 0], xycoord[:, 1], color='lightgrey')
+    plt.scatter(xycoord[Iloc, 0], xycoord[Iloc, 1])
+    plt.title('Cluster 0')
+
+    # Store all results in a csv file
+    table = pd.DataFrame({key: cl.results[key] for key in ['filenames', 'labels', 'categories', 'text']})
+    table.to_csv('clusters.csv', index=False)
+
+
+Breaking up the steps
+########################################
+
+Instead of using the all-in-one functionality ``fit_transform()``, it is also possible to break up the steps. This gives more control, for example to add your own features. Each step uses the output of the previous step, and the results are stored in ``cl.results``.
+
+.. code:: python
+
+    from clusttext import Clusttext
+
+    # Initialize
+    cl = Clusttext()
+
+    # Read and clean the texts
+    cl.results = cl.import_data(X)
+
+    # Extract features
+    cl.results['feat'] = cl.extract_feat(cl.results['clean'])
+
+    # Compute the coordinates for the scatter plot
+    cl.results['xycoord'] = cl.embedding(cl.results['feat'])
+
+    # Cluster. This also sets the categories to the keywords.
+    labels = cl.cluster()
+
+    # Or all in one run
+    # results = cl.fit_transform(X)
+
+    # The results can be used as usual
+    cl.scatter()
+    cl.plot_wordcloud()
 
 
 .. include:: add_bottom.add

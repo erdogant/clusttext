@@ -9,7 +9,7 @@
   <title>Performance &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -20,8 +20,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="News articles" href="Examples.html" />
-    <link rel="prev" title="Saving" href="Save%20and%20Load.html" /> 
+    <link rel="next" title="Saving" href="Save%20and%20Load.html" />
+    <link rel="prev" title="Find similar documents" href="Find.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,16 +55,22 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Core functionalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#merge-expand-clusters">Merge/ Expand clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#generic-functions">Generic functions</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
@@ -72,10 +78,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
@@ -89,16 +96,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Performance</span></p>
 <ul class="current">
@@ -109,16 +111,26 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html">News articles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Examples.html#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Examples.html#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -153,6 +165,8 @@
              
   <section id="performance">
 <h1>Performance<a class="headerlink" href="#performance" title="Link to this heading"></a></h1>
+<p>There is no method that is best for all documents. The results depend among others on the length of the texts, the language, and how different the subjects are.
+This section compares the methods on a data set for which the true categories are known, and gives advice on which method to use.</p>
 <p>To compare the methods in <code class="docutils literal notranslate"><span class="pre">clusttext</span></code>, 2225 news articles of the BBC are used in 5 categories. The articles are divided into 5 groups. In each group, 300 articles are clustered and the category is predicted for the other 145 articles.
 The true categories are only used to compute the scores. Default settings are used unless mentioned otherwise.</p>
 <section id="comparison-of-methods">
@@ -210,6 +224,7 @@ The true categories are only used to compute the scores. Default settings are us
 </tr>
 </tbody>
 </table>
+<p>The number of clusters shows whether a method detects the right level of detail, and the agreement shows whether the right articles are grouped together. Both are needed. With 24 clusters, each cluster can contain a single subject, but the agreement is low because each category is divided over many clusters.</p>
 </section>
 <section id="which-method-to-use">
 <h2>Which method to use?<a class="headerlink" href="#which-method-to-use" title="Link to this heading"></a></h2>
@@ -283,8 +298,8 @@ These results are based on short English news articles, and can be different for
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Save%20and%20Load.html" class="btn btn-neutral float-left" title="Saving" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Examples.html" class="btn btn-neutral float-right" title="News articles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Find.html" class="btn btn-neutral float-left" title="Find similar documents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Save%20and%20Load.html" class="btn btn-neutral float-right" title="Saving" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

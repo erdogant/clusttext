@@ -9,7 +9,7 @@
   <title>News articles &mdash; clusttext clusttext documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e0179649" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=60c27a9a" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Sponsor" href="Documentation.html" />
-    <link rel="prev" title="Performance" href="Performance.html" /> 
+    <link rel="prev" title="Saving" href="Save%20and%20Load.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,16 +55,22 @@
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#uninstalling">Uninstalling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Installation.html#quickstart">Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<p class="caption" role="heading"><span class="caption-text">Core functionalities</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Main functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html">Core functionalities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#output">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#merge-expand-clusters">Merge/ Expand clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#move-files-based-on-the-clusters">Move files based on the clusters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#plotting">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_functions.html#generic-functions">Generic functions</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Preprocessing</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Pre-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html">Import files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#pre-processing">Pre-processing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preprocessing.html#split-long-documents">Split long documents</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<p class="caption" role="heading"><span class="caption-text">Feature Extraction</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html">Bag of words</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#tf-idf">TF-IDF</a></li>
@@ -72,10 +78,11 @@
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#bert">BERT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Feature%20Extraction.html#languages-and-other-models">Languages and other models</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scoring methods</span></p>
+<p class="caption" role="heading"><span class="caption-text">Cluster Evaluation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html">Silhouette</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbindex">DBindex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#derivative">Derivative</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#dbscan">DBSCAN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#high-or-low-dimensional-space">High or low dimensional space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Cluster%20Evaluation.html#comparison">Comparison</a></li>
@@ -89,39 +96,47 @@
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#large-language-model">Large language model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Categories.html#own-names">Own names</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Prediction</span></p>
+<p class="caption" role="heading"><span class="caption-text">Find/Predict</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Find.html">Find similar documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#search-with-a-sentence">Search with a sentence</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Find.html#predict-the-category">Predict the category</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Save and Load</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html">Saving</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Save%20and%20Load.html#loading">Loading</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Performance</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Performance.html">Performance</a></li>
-</ul>
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">News articles</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#load-data-set">Load data set</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cluster-the-articles">Cluster the articles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#describe-the-clusters">Describe the clusters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#scatter-plot">Scatter plot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#name-the-clusters-with-an-llm">Name the clusters with an LLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#typical-article-per-cluster">Typical article per cluster</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cluster-evaluation">Cluster evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#predict-new-articles">Predict new articles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#compare-two-methods">Compare two methods</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="#long-documents">Long documents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="#organize-files">Organize files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#set-the-names-of-the-documents">Set the names of the documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#extract-the-documents-of-a-cluster">Extract the documents of a cluster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#breaking-up-the-steps">Breaking up the steps</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html">Sponsor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#medium-blog">Medium Blog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#github">Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Documentation.html#related-libraries">Related libraries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#reproduce-the-figures">Reproduce the figures</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Documentation.html#citing">Citing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Coding%20quality.html">Coding quality</a></li>
@@ -154,9 +169,11 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="news-articles">
+  <p>This section contains complete examples, from loading the documents to using the results. Examples of single functions can be found in the other sections.</p>
+<section id="news-articles">
 <h1>News articles<a class="headerlink" href="#news-articles" title="Link to this heading"></a></h1>
-<p>In this example, 400 news articles in 5 categories are clustered: business, entertainment, politics, sport and tech. The categories are only used to check the results.</p>
+<p>In this example, 400 news articles of the BBC in 5 categories are clustered: business, entertainment, politics, sport and tech. The articles contain 370 words on average.
+This data set is useful to learn how <code class="docutils literal notranslate"><span class="pre">clusttext</span></code> works, because the true categories are known. The categories are not used for the clustering, but only to check the results.</p>
 <section id="load-data-set">
 <h2>Load data set<a class="headerlink" href="#load-data-set" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -172,6 +189,7 @@
 </section>
 <section id="cluster-the-articles">
 <h2>Cluster the articles<a class="headerlink" href="#cluster-the-articles" title="Link to this heading"></a></h2>
+<p>The function <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> performs all steps with the default settings. The features are extracted with <em>model2vec</em>, and the number of clusters is determined with the silhouette score.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize</span>
 <span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
 
@@ -181,15 +199,33 @@
 <span class="c1"># Compare the clusters with the true categories</span>
 <span class="n">adjusted_rand_score</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">])</span>
 <span class="c1"># 0.75</span>
+</pre></div>
+</div>
+<p>The agreement is measured with the adjusted Rand index, for which 1 is a perfect match with the true categories and 0 is random.</p>
+</section>
+<section id="describe-the-clusters">
+<h2>Describe the clusters<a class="headerlink" href="#describe-the-clusters" title="Link to this heading"></a></h2>
+<p>At this point, we know that there are 5 clusters but not what these are about. The keywords give a first impression.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">words</span> <span class="ow">in</span> <span class="n">cl</span><span class="o">.</span><span class="n">keywords</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
 
-<span class="c1"># Name the clusters</span>
-<span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
+<span class="c1"># 0 ['mobile', 'technology', 'digital', 'users', 'people']</span>
+<span class="c1"># 1 ['labour', 'party', 'blair', 'government', 'election']</span>
+<span class="c1"># 2 ['shares', 'growth', 'economic', 'company', 'oil']</span>
+<span class="c1"># 3 ['film', 'actor', 'actress', 'award', 'awards']</span>
+<span class="c1"># 4 ['club', 'cup', 'win', 'game', 'match']</span>
+</pre></div>
+</div>
+<p>The clusters are easy to recognize. We can now give each cluster the best match from a list of categories.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">set_categories</span><span class="p">([</span><span class="s1">'sport'</span><span class="p">,</span> <span class="s1">'politics'</span><span class="p">,</span> <span class="s1">'business'</span><span class="p">,</span> <span class="s1">'tech'</span><span class="p">,</span> <span class="s1">'entertainment'</span><span class="p">])</span>
+<span class="c1"># {0: 'tech', 1: 'politics', 2: 'business', 3: 'entertainment', 4: 'sport'}</span>
 </pre></div>
 </div>
 </section>
 <section id="scatter-plot">
 <h2>Scatter plot<a class="headerlink" href="#scatter-plot" title="Link to this heading"></a></h2>
-<p>Each dot is an article and the color is the category. Articles that are close to each other have a similar content.
+<p>The scatter plot shows how the articles are related.
+Each dot is an article and the color is the category. Articles that are close to each other have a similar content.
 Hover over a dot to see the name, category and first part of the text. Click on a dot to see all its results, such as the cluster label, the categories and the categories of the LLM.
 These results can also be used in the menus on the left, for example to color or filter the dots. The buttons at the top switch between the t-SNE and PCA coordinates. All coordinates are scaled between 0 and 1.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
@@ -205,6 +241,7 @@ These results can also be used in the menus on the left, for example to color or
 </tr>
 </tbody>
 </table>
+<p>The five categories are clearly visible. Politics and business are close to each other because some subjects, such as the economy, belong to both.</p>
 <p>Use a static scatter plot for a report or paper. This is a matplotlib figure that is created with <a class="reference external" href="https://github.com/erdogant/scatterd">scatterd</a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="s1">'static'</span><span class="p">)</span>
 
@@ -241,21 +278,60 @@ These results can also be used in the menus on the left, for example to color or
 </section>
 <section id="typical-article-per-cluster">
 <h2>Typical article per cluster<a class="headerlink" href="#typical-article-per-cluster" title="Link to this heading"></a></h2>
+<p>For each cluster, the most typical article is the one that is closest to the center of the cluster. Reading these few articles is a quick manner to check the names of the clusters.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">cl</span><span class="o">.</span><span class="n">results_unique</span><span class="p">[</span><span class="s1">'idx'</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">][</span><span class="n">idx</span><span class="p">],</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">idx</span><span class="p">][:</span><span class="mi">60</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'categories'</span><span class="p">][</span><span class="n">idx</span><span class="p">],</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">idx</span><span class="p">][:</span><span class="mi">50</span><span class="p">])</span>
+
+<span class="c1"># tech - format wars could  confuse users  technology firms</span>
+<span class="c1"># politics - more reforms ahead says milburn labour will contin</span>
+<span class="c1"># business - asia shares defy post-quake gloom indonesian  indi</span>
+<span class="c1"># entertainment - surprise win for anti-bush film michael moore s an</span>
+<span class="c1"># sport - moody joins up with england lewis moody has flown</span>
 </pre></div>
 </div>
 </section>
+<section id="cluster-evaluation">
+<h2>Cluster evaluation<a class="headerlink" href="#cluster-evaluation" title="Link to this heading"></a></h2>
+<p>How certain are we about the 5 clusters? The evaluation plot shows the score for each number of clusters, and the dendrogram shows at which height the clusters are merged.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">clusteval</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">dendrogram</span><span class="p">()</span>
+</pre></div>
+</div>
+<table class="docutils align-center" id="id3">
+<caption><span class="caption-text">Left: The number of clusters vs. silhouette scores. Right: Dendrogram.</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<tbody>
+<tr class="row-odd"><td><p><img alt="figE3" src="_images/silhouette.png" /></p></td>
+<td><p><img alt="figE4" src="_images/dendrogram.png" /></p></td>
+</tr>
+</tbody>
+</table>
+<p>There is a clear peak at 5 clusters. See the <a class="reference internal" href="Cluster%20Evaluation.html"><span class="doc">Cluster Evaluation</span></a> section for other methods.</p>
+</section>
+<section id="predict-new-articles">
+<h2>Predict new articles<a class="headerlink" href="#predict-new-articles" title="Link to this heading"></a></h2>
+<p>The model can now be used for articles that it has not seen before.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X_new</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="mi">400</span><span class="p">:</span><span class="mi">405</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="c1"># Predict the category</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_new</span><span class="p">)</span>
+
+<span class="c1"># Find the 5 most similar articles for each new article</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">X_new</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">plot_find</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="Find.html"><span class="doc">Find/Predict</span></a> section for the output and the accuracy.</p>
+</section>
 <section id="compare-two-methods">
 <h2>Compare two methods<a class="headerlink" href="#compare-two-methods" title="Link to this heading"></a></h2>
-<p>The same articles can be clustered on the words with <em>tfidf</em>. No model needs to be downloaded in this case.</p>
+<p>The same articles can be clustered on the words with <em>tfidf</em>. No model needs to be downloaded in this case. When two methods that work differently result in similar clusters, it is more likely that the clusters are real.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl_tfidf</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'tfidf'</span><span class="p">)</span>
 <span class="n">cl_tfidf</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="n">cl_tfidf</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s1">'tfidf.html'</span><span class="p">,</span> <span class="n">dark_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
-<table class="docutils align-center" id="id3">
-<caption><span class="caption-text">Scatter plot with the method tfidf.</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<table class="docutils align-center" id="id4">
+<caption><span class="caption-text">Scatter plot with the method tfidf.</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
 <tbody>
 <tr class="row-odd"><td><p><img alt="figE1" src="_images/scatter_tfidf.png" /></p></td>
 </tr>
@@ -266,7 +342,7 @@ These results can also be used in the menus on the left, for example to color or
 </section>
 <section id="long-documents">
 <h1>Long documents<a class="headerlink" href="#long-documents" title="Link to this heading"></a></h1>
-<p>In this example, we create 200 reports with two chapters. Each chapter is a news article, and most reports therefore contain two different topics.</p>
+<p>Long documents often contain multiple topics. In this example, we create 200 reports with two chapters. Each chapter is a news article, and most reports therefore contain two different topics.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reports</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'# Report</span><span class="se">\n\n</span><span class="s1">## Chapter 1</span><span class="se">\n</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="se">\n\n</span><span class="s1">## Chapter 2</span><span class="se">\n</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="mi">200</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="mi">200</span><span class="p">:])]</span>
 
 <span class="c1"># The true categories of the first 3 reports</span>
@@ -314,7 +390,8 @@ These results can also be used in the menus on the left, for example to color or
 </section>
 <section id="organize-files">
 <h1>Organize files<a class="headerlink" href="#organize-files" title="Link to this heading"></a></h1>
-<p>In this example, all documents in a directory are clustered, and copied into one directory per category.</p>
+<p>In this example, all documents in a directory are clustered, and copied into one directory per category. This is useful for a directory in which files are collected for years without any structure.
+The original files are not changed.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
 
 <span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
@@ -332,6 +409,81 @@ These results can also be used in the menus on the left, for example to color or
 
 <span class="c1"># Predict the category of a new document</span>
 <span class="n">cl</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="s1">'c://temp//new_document.pdf'</span><span class="p">)</span>
+
+<span class="c1"># Save the model, so that it can also be used for documents that are added later</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'c://temp//model.pkl'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="set-the-names-of-the-documents">
+<h1>Set the names of the documents<a class="headerlink" href="#set-the-names-of-the-documents" title="Link to this heading"></a></h1>
+<p>If the input is a list of texts, the names are <em>text_0</em>, <em>text_1</em>, and so on. With a pandas DataFrame, you can provide your own names in the index. The first column should contain the texts.
+This is useful if the texts are stored in a table or database.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
+
+<span class="c1"># The articles that are loaded in the first example</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'article_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))]</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'text'</span><span class="p">:</span> <span class="n">X</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
+
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># The names are used in the results and in the plots</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s1">'filenames'</span><span class="p">][:</span><span class="mi">3</span><span class="p">])</span>
+<span class="c1"># ['article_0' 'article_1' 'article_2']</span>
+</pre></div>
+</div>
+</section>
+<section id="extract-the-documents-of-a-cluster">
+<h1>Extract the documents of a cluster<a class="headerlink" href="#extract-the-documents-of-a-cluster" title="Link to this heading"></a></h1>
+<p>All results are stored in a dictionary with one value per document, and can be used for your own analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Select the documents with cluster label 0</span>
+<span class="n">Iloc</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'labels'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="n">names</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'filenames'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'text'</span><span class="p">][</span><span class="n">Iloc</span><span class="p">]</span>
+
+<span class="c1"># Make your own plot</span>
+<span class="n">xycoord</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xycoord</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xycoord</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'lightgrey'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xycoord</span><span class="p">[</span><span class="n">Iloc</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xycoord</span><span class="p">[</span><span class="n">Iloc</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Cluster 0'</span><span class="p">)</span>
+
+<span class="c1"># Store all results in a csv file</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'filenames'</span><span class="p">,</span> <span class="s1">'labels'</span><span class="p">,</span> <span class="s1">'categories'</span><span class="p">,</span> <span class="s1">'text'</span><span class="p">]})</span>
+<span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">'clusters.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="breaking-up-the-steps">
+<h1>Breaking up the steps<a class="headerlink" href="#breaking-up-the-steps" title="Link to this heading"></a></h1>
+<p>Instead of using the all-in-one functionality <code class="docutils literal notranslate"><span class="pre">fit_transform()</span></code>, it is also possible to break up the steps. This gives more control, for example to add your own features. Each step uses the output of the previous step, and the results are stored in <code class="docutils literal notranslate"><span class="pre">cl.results</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clusttext</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clusttext</span>
+
+<span class="c1"># Initialize</span>
+<span class="n">cl</span> <span class="o">=</span> <span class="n">Clusttext</span><span class="p">()</span>
+
+<span class="c1"># Read and clean the texts</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="c1"># Extract features</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">extract_feat</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'clean'</span><span class="p">])</span>
+
+<span class="c1"># Compute the coordinates for the scatter plot</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'xycoord'</span><span class="p">]</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">'feat'</span><span class="p">])</span>
+
+<span class="c1"># Cluster. This also sets the categories to the keywords.</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">cluster</span><span class="p">()</span>
+
+<span class="c1"># Or all in one run</span>
+<span class="c1"># results = cl.fit_transform(X)</span>
+
+<span class="c1"># The results can be used as usual</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">scatter</span><span class="p">()</span>
+<span class="n">cl</span><span class="o">.</span><span class="n">plot_wordcloud</span><span class="p">()</span>
 </pre></div>
 </div>
 <hr>
@@ -347,7 +499,7 @@ These results can also be used in the menus on the left, for example to color or
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Performance.html" class="btn btn-neutral float-left" title="Performance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Save%20and%20Load.html" class="btn btn-neutral float-left" title="Saving" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="Documentation.html" class="btn btn-neutral float-right" title="Sponsor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
