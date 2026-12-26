@@ -24,6 +24,7 @@ The file structure of the generated package looks like:
     │   ├── readers.py        # Read the text of the files, one function per file type
     │   ├── preprocess.py     # Clean and split texts
     │   ├── features.py       # Feature extraction and keywords
+    │   ├── llm.py            # Connection with a large language model
     │   ├── plots.py          # Plots
     │   ├── utils.py          # Files, example data and messages
     │   ├── examples.py
@@ -32,6 +33,7 @@ The file structure of the generated package looks like:
     │   ├── make_figures.py   # Create the figures and tables of the documentation
     │   ├── figs
     │   └── source
+    ├── skills                # Agent Skill
     ├── CHANGELOG.rst
     ├── LICENSE
     ├── README.md

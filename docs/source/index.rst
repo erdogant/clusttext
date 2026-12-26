@@ -21,22 +21,41 @@ clusttext's documentation!
    :align: left
    :alt: clusttext logo
 
-The aim of ``clusttext`` is to detect natural groups or clusters of documents on their content. The logic is similar to that of `clustimage <https://erdogant.github.io/clustimage>`_, but for text instead of images.
+The aim of ``clusttext`` is to detect natural groups or clusters of documents on their content.
 
-**Key Features:**
-    - **Cluster documents**: Read txt, md, pdf and docx files, and determine the optimal number of clusters.
-    - **Explore**: Interactive or static scatter plot that shows how documents are related, and word clouds per cluster.
-    - **Categories**: Label the clusters with keywords, known categories or your own names. A large language model is optional.
-    - **Find and predict**: Find similar documents and predict the category of new documents.
-    - **Long documents**: Split documents into chapters or chunks, so that a document can have multiple categories.
+Many collections of documents are never organized: reports in a project directory, articles, contracts, notes or messages from customers.
+A supervised model can sort such documents into categories, but only after somebody has labeled a part of them and has decided which categories exist.
+With an unsupervised approach, we can determine the natural groups of documents without a fixed number of (learned) categories. The groups are derived from the texts themselves.
+
+``clusttext`` contains all steps that are needed for this: reading the files, pre-processing the texts, extracting the features, determining the number of clusters, and describing each cluster in words.
+The logic is similar to that of `clustimage <https://erdogant.github.io/clustimage>`_, but for text instead of images.
+
+``clusttext`` is a generic approach for unsupervised clustering of documents and overcomes the following challenges:
+
+    1. Groups documents that are similar in content, and determines the number of clusters.
+    2. Describes each cluster with keywords, known categories, or a name given by a large language model.
+    3. Returns the most typical document of each cluster.
+    4. Finds similar documents for a new document, and predicts its category.
+    5. Splits long documents, so that one document can belong to multiple categories.
+    6. Many plots for deeper exploration, and a function to organize the files on disk.
+
+A minimal example:
 
 .. code:: python
 
     from clusttext import Clusttext
 
+    # Initialize
     cl = Clusttext()
-    cl.fit_transform('c://temp//documents')
+
+    # Cluster all txt, md, pdf and docx files in the directory
+    results = cl.fit_transform('c://temp//documents')
+
+    # Explore the clusters
     cl.scatter()
+
+.. tip::
+    New to ``clusttext``? Start with the :doc:`Abstract <Abstract>` for the background, continue with the :doc:`Core functionalities <core_functions>`, and see the :doc:`Examples <Examples>` for a complete analysis of 400 news articles.
 
 -----------------------------------
 
@@ -67,26 +86,26 @@ Installation
 -----------------------------------
 
 
-Content
-=======
+Contents
+========
 
 .. toctree::
-   :maxdepth: 1
-   :caption: Background
+  :maxdepth: 1
+  :caption: Background
 
-   Abstract
-
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Installation
-
-   Installation
+  Abstract
 
 
 .. toctree::
   :maxdepth: 1
-  :caption: Overview
+  :caption: Installation
+
+  Installation
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Core functionalities
 
   core_functions
 
@@ -100,14 +119,14 @@ Content
 
 .. toctree::
   :maxdepth: 1
-  :caption: Models
+  :caption: Feature Extraction
 
   Feature Extraction
 
 
 .. toctree::
   :maxdepth: 1
-  :caption: Scoring methods
+  :caption: Cluster Evaluation
 
   Cluster Evaluation
 
@@ -121,16 +140,9 @@ Content
 
 .. toctree::
   :maxdepth: 1
-  :caption: Prediction
+  :caption: Find/Predict
 
   Find
-
-
-.. toctree::
-  :maxdepth: 1
-  :caption: Save and Load
-
-  Save and Load
 
 
 .. toctree::
@@ -138,6 +150,13 @@ Content
   :caption: Performance
 
   Performance
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Save and Load
+
+  Save and Load
 
 
 .. toctree::

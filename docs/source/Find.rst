@@ -1,4 +1,10 @@
-This section describes how to compare new documents with the documents that are clustered. The input can be a file, a directory, a text, or a list of these.
+This section describes how to use a readily fitted model for new unseen documents.
+
+After the documents are clustered, new documents can be compared with these. This can be used to find documents about the same subject, to search with a sentence, or to predict the category of a new document.
+The clusters do not change. The new document is pre-processed and converted into features in exactly the same manner as the clustered documents, and the distance to each of these documents is computed using the distance metric (default Euclidean).
+The input can be a file, a directory, a text, or a list of these.
+
+First, 400 news articles are clustered. The other articles in the data set are used as new documents.
 
 .. code:: python
 
@@ -10,6 +16,7 @@ This section describes how to compare new documents with the documents that are 
     df = pd.read_json(url, lines=True)
     X, y = df['text'][:400].tolist(), df['label_text'][:400].values
 
+    # Cluster the articles and name the clusters
     cl = Clusttext()
     results = cl.fit_transform(X)
     cl.set_categories(['sport', 'politics', 'business', 'tech', 'entertainment'])
@@ -18,12 +25,18 @@ This section describes how to compare new documents with the documents that are 
 Find similar documents
 ######################
 
-The function :func:`clusttext.clusttext.Clusttext.find` returns the documents that are most similar to the input, in two manners:
+The function :func:`clusttext.clusttext.Clusttext.find` returns the documents that are most similar to the input. This can be performed in two manners:
 
-    * **k**: The k nearest documents.
-    * **alpha**: All documents that are closer than a fraction of all distances between the clustered documents. With ``alpha=0.05``, the distance to the input is among the smallest 5%. This is the default.
+    * **k**: Based on the k-nearest neighbours.
+    * **alpha**: Based on a threshold for the distance. This is the default.
 
-If both are specified, documents are returned that satisfy at least one of them. Set ``alpha=None`` to only use *k*.
+If both *k* and *alpha* are specified, the union of the detected documents is taken. Set ``alpha=None`` to only use *k*.
+
+
+k-nearest neighbour
+********************
+
+The k-nearest neighbour approach returns the k documents with the smallest distance to the input. The number of results is thus always the same, also when none of the documents is really similar.
 
 .. code:: python
 
@@ -42,6 +55,9 @@ If both are specified, documents are returned that satisfy at least one of them.
     # 6  text_395      tech     0.937    0.038  395
     # 7   text_21  politics     0.943    0.041   21
 
+    # Read the most similar article
+    print(cl.results['text'][353])
+
     # Plot
     cl.plot_find()
 
@@ -54,18 +70,57 @@ If both are specified, documents are returned that satisfy at least one of them.
    | |figF0|  |
    +----------+
 
-This article is about warnings on violent video games, and is thus related to both politics and technology.
+This article is about warnings on violent video games, and is thus related to both politics and technology. The similar articles are also in these two categories.
 
-The column *y_proba* is the fraction of all distances that is smaller. The lower the value, the more similar the documents are.
+The columns of the output are:
+
+    * *filename* and *pathname*: Name and location of the similar document.
+    * *category*: Category of the similar document.
+    * *distance*: Distance to the input. The lower the value, the more similar the documents are.
+    * *y_proba*: Fraction of all distances that is smaller, as described below.
+    * *idx*: Position of the document in ``cl.results``.
+
+
+Distance threshold
+********************
+
+A distance of 0.9 has no meaning on its own. It depends on the documents whether this is a small or a large distance. The distances between all pairs of clustered documents are therefore used as a reference.
+The value *y_proba* is the fraction of these distances that is smaller than the distance to the input. With ``alpha=0.05``, documents are returned for which the distance is among the smallest 5%.
+
+The number of results is thus not fixed. Many documents are returned for a common subject, and none for a subject that is not present in the clustered documents.
+
+.. code:: python
+
+    out = cl.find(df['text'][401], alpha=0.05)
+
+    # Number of similar documents
+    print(len(out['text_0']))
+    # 10
+
+    # Categories of the similar documents
+    print(out['text_0']['category'].value_counts())
+    # politics    6
+    # tech        4
+
+.. |figF1| image:: ../figs/find_proba.png
+
+.. table:: All documents, sorted on the distance to the input. The documents below the line are returned.
+   :align: center
+
+   +----------+
+   | |figF1|  |
+   +----------+
+
+Use a lower *alpha* to be more strict, and a higher *alpha* to find more documents.
 
 .. note::
-    In ``clustimage``, alpha is based on a theoretical distribution that is fitted on the distances. For texts, this resulted in no similar documents in most cases. The fraction of the distances is therefore used directly.
+    In ``clustimage``, alpha is based on a theoretical distribution that is fitted on the distances. For texts, this resulted in no similar documents in most cases. The fraction of the distances is therefore used directly, and is not a P-value.
 
 
 Search with a sentence
 ######################
 
-The input can also be a sentence, which can be used to search in your documents.
+The input can also be a sentence, which can be used to search in your documents. With *model2vec* and *bert*, the search is based on the meaning. The words in the sentence do not need to occur in the documents.
 
 .. code:: python
 
@@ -82,7 +137,7 @@ The input can also be a sentence, which can be used to search in your documents.
 Predict the category
 ######################
 
-The function :func:`clusttext.clusttext.Clusttext.predict` returns the most common category among the k nearest documents.
+The function :func:`clusttext.clusttext.Clusttext.predict` assigns a new document to one of the categories. It returns the most common category among the k nearest documents (default is 5). In case of a tie, the category of the nearest document is taken.
 
 .. code:: python
 
@@ -97,14 +152,17 @@ The function :func:`clusttext.clusttext.Clusttext.predict` returns the most comm
     # A path to a file is also possible
     # cl.predict('c://temp//new_document.pdf')
 
-The *share* is the fraction of the nearest documents with this category, and shows how certain the prediction is.
+The *share* is the fraction of the nearest documents with this category, and shows how certain the prediction is. The *distance* is the average distance to these documents.
 For the 200 articles that are not used for the clustering, the following accuracy is found:
 
 .. csv-table::
    :file: tables/predict.csv
    :header-rows: 1
 
-Predictions with a share of 0.6 or lower should thus be checked.
+When all 5 nearest documents have the same category, the prediction is almost always correct. Predictions with a share of 0.6 or lower should be checked.
+
+.. note::
+    A prediction is always one of the existing categories. If your new documents are about new subjects, run ``fit_transform`` again on all documents.
 
 
 .. include:: add_bottom.add

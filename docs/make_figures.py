@@ -141,6 +141,10 @@ def news_articles(X, y, X_new, y_new):
     print(cl.find(X_new[1], k=8, alpha=None)['text_0'][columns].round(3))
     cl.plot_find()
     save_figure('find.png')
+    # All articles, sorted on the distance to the new article
+    matches = cl.find(X_new[1], k=len(X), alpha=0.05)['text_0']
+    print('Similar articles with alpha=0.05:', sum(matches['y_proba'] <= 0.05))
+    similarity_curve(matches, alpha=0.05)
 
     predicted = cl.predict(X_new)
     print(predicted.head().round(3))
@@ -154,6 +158,19 @@ def news_articles(X, y, X_new, y_new):
     save_scatter(cl, 'scatter_tfidf')
 
 
+def similarity_curve(matches, alpha):
+    """Plot y_proba for all documents, and mark the documents that are found with alpha."""
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    found = matches['y_proba'] <= alpha
+    ax.plot(matches.index, matches['y_proba'], color='#8FB8DE', lw=2)
+    ax.scatter(matches.index[found], matches['y_proba'][found], color='#1F3B57', s=25, zorder=3, label=f'{found.sum()} similar documents')
+    ax.axhline(alpha, color='#C0392B', ls='--', label=f'alpha={alpha}')
+    ax.set_xlabel('Documents, sorted on the distance to the input')
+    ax.set_ylabel('y_proba')
+    ax.legend()
+    save_figure('find_proba.png')
+
+
 def long_documents(X, y):
     """Compare the methods to split long documents."""
     reports = [f'# Report\n\n## Chapter 1\n{a}\n\n## Chapter 2\n{b}' for a, b in zip(X[:200], X[200:])]
@@ -164,6 +181,32 @@ def long_documents(X, y):
         cl.set_categories(CATEGORIES)
         print(f"\nsplit={split}: {len(results['text'])} texts, {len(set(results['labels']))} clusters")
         print(cl.documents().head(3).drop(columns='pathname'))
+
+
+# %% Page: Core functionalities
+def core_functionalities(X, y):
+    """Compare the embeddings, and merge or expand the clusters."""
+    cl = Clusttext(embedding='pca', verbose='warning')
+    cl.fit_transform(X)
+    cl.set_categories(CATEGORIES)
+    cl.scatter('static', title='')
+    save_figure('scatter_pca.png')
+
+    cl = Clusttext(verbose='warning')
+    cl.fit_transform(X)
+    for n in [3, 8]:
+        cl.cluster(min_clust=n, max_clust=n)
+        print(f'\n{n} clusters:', pd.Series(cl.results['categories']).value_counts().to_dict())
+        print(pd.crosstab(y, cl.results['categories']).T)
+        cl.scatter('static', title='', legend=False)
+        save_figure(f'scatter_{n}_clusters.png')
+        cl.dendrogram()
+        save_figure(f'dendrogram_{n}_clusters.png')
+
+    cl.cluster()
+    out = cl.dendrogram(max_d=2.5, update_labels=True)
+    plt.close('all')
+    print('\nClusters with max_d=2.5:', len(set(out['labels'])))
 
 
 # %% Page: Cluster Evaluation
@@ -186,6 +229,10 @@ def cluster_evaluation(X, y):
         if figure:
             cl.clusteval.plot()
             save_figure(figure)
+        if params.get('cluster') == 'dbscan':
+            print('\nCategories with dbscan:', pd.Series(cl.results['categories']).value_counts().to_dict())
+            cl.scatter('static', title='')
+            save_figure('dbscan.png')
         name = ', '.join(f"{key}='{value}'" for key, value in params.items()) or 'default'
         rows.append({'Settings': name, 'Number of clusters': len(set(labels) - {-1}), 'Agreement': f'{adjusted_rand_score(y, labels):.2f}'})
     save_table('cluster_evaluation.csv', rows)
@@ -251,5 +298,6 @@ if __name__ == '__main__':
     schematic_overview()
     news_articles(X, y, X_new, y_new)
     long_documents(X, y)
+    core_functionalities(X, y)
     cluster_evaluation(X, y)
     performance(pd.concat([load_news('train'), test], ignore_index=True))
