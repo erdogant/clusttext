@@ -1,3 +1,12 @@
+<div align="center">
+
+<a href="https://github.com/erdogant/pixmotion">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/logo.png">
+    <img src="https://raw.githubusercontent.com/erdogant/clusttext/main/docs/figs/logo.png" alt="pixmotion" width="200">
+  </picture>
+</a>
+
 [![Python](https://img.shields.io/pypi/pyversions/clusttext)](https://img.shields.io/pypi/pyversions/clusttext)
 [![Pypi](https://img.shields.io/pypi/v/clusttext)](https://pypi.org/project/clusttext/)
 [![Docs](https://img.shields.io/badge/Sphinx-Docs-Green)](https://erdogant.github.io/clusttext/)
@@ -11,15 +20,12 @@
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://erdogant.github.io/clusttext/pages/html/Documentation.html#colab-notebook)
 [![Donate](https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors)](https://erdogant.github.io/clusttext/pages/html/Documentation.html#)
 
-<div>
-<a href="https://erdogant.github.io/clusttext/">
-  <img src="https://raw.githubusercontent.com/erdogant/clusttext/master/docs/figs/logo.png"
-       width="80"
-       align="left" />
-</a>
 clusttext is a Python package to cluster documents on their content.
 It reads text, markdown, PDF and Word files, determines the optimal number of clusters, and labels each cluster with a category.
-New documents can be compared with the clustered documents to find similar ones and to predict the category. The logic is similar to that of <a href="https://github.com/erdogant/clustimage">clustimage</a>. ⭐️Star it if you like it⭐️
+New documents can be compared with the clustered documents to find similar ones and to predict the category. The logic is similar to that of <a href="https://github.com/erdogant/clustimage">clustimage</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. 
+
+⭐️Star it if you like it⭐️
+
 </div>
 
 ---
