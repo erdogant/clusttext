@@ -24,9 +24,7 @@
 
 clusttext is a Python package to cluster documents on their content.
 It reads text, markdown, PDF and Word files, determines the optimal number of clusters, and labels each cluster with a category.
-New documents can be compared with the clustered documents to find similar ones and to predict the category. The logic is similar to that of <a href="https://github.com/erdogant/clustimage">clustimage</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. 
-
-⭐️Star it if you like it⭐️
+New documents can be compared with the clustered documents to find similar ones and to predict the category. The logic is similar to that of <a href="https://github.com/erdogant/clustimage">clustimage</a> and <a href="https://github.com/erdogant/clustimage">clustaudio</a>. ⭐️Star it if you like it⭐️
 
 </div>
 
